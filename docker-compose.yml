@@ -27,11 +27,14 @@ services:
       NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-http://localhost:3000}
       NEXT_PUBLIC_YANDEX_METRICA_ID: ${NEXT_PUBLIC_YANDEX_METRICA_ID:-}
       MEDIA_DIR: /app/media
+      RELEASES_DIR: /app/private-releases
     volumes:
       - media_data:/app/media
+      - releases_data:/app/private-releases
     ports:
       - "127.0.0.1:3000:3000"
 
 volumes:
   postgres_data:
   media_data:
+  releases_data:
