@@ -1,0 +1,28 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+RewriteEngine On
+RewriteRule ^api/download-access/?$ api.php?action=access [L,QSA]
+RewriteRule ^api/download/([^/]+)/?$ api.php?action=download&token=$1 [L,QSA]
+RewriteRule ^api/globals/site-settings/?$ api.php?action=settings [L,QSA]
+RewriteRule ^(materials|projects|news|help|examples)/?$ content.php?section=$1 [L,QSA]
+RewriteRule ^materials/([^/]+)/?$ content.php?slug=$1 [L,QSA]
+RewriteRule ^publications\.html$ /materials [R=308,L]
+RewriteRule ^projects\.html$ /projects [R=308,L]
+RewriteRule ^news\.html$ /news [R=308,L]
+RewriteRule ^instructions\.html$ /help [R=308,L]
+RewriteRule ^examples\.html$ /examples [R=308,L]
+RewriteRule ^vozmoznosti\.html$ /capabilities [R=308,L]
+RewriteRule ^contacts\.html$ /contacts [R=308,L]
+RewriteRule ^forum\.html$ /materials [R=308,L]
+<FilesMatch "\.(sqlite|sql|log|ini)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(css|js|webp|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
