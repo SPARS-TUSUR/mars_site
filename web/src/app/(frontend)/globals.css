@@ -143,6 +143,7 @@ img { display: block; max-width: 100%; }
 .standalone-sections .section:first-child { padding-top: 100px; }
 .contact-card { max-width: 700px; display: grid; gap: 12px; padding: 36px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(12,31,43,.75); }
 .contact-card span { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }.contact-card strong { font-size: clamp(1.5rem,4vw,2.6rem); }.contact-card b { margin-top: 30px; color: var(--cyan); font-size: .82rem; }
+.contact-list { display: grid; gap: 14px; }
 .download-page { padding: 95px 0 125px; }
 .download-page__layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(55px,8vw,115px); align-items: start; }
 .download-page header { position: sticky; top: 120px; }

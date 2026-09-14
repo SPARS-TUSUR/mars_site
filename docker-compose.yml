@@ -28,6 +28,7 @@ services:
       NEXT_PUBLIC_YANDEX_METRICA_ID: ${NEXT_PUBLIC_YANDEX_METRICA_ID:-}
       MEDIA_DIR: /app/media
       RELEASES_DIR: /app/private-releases
+      AUTO_SEED: ${AUTO_SEED:-true}
     volumes:
       - media_data:/app/media
       - releases_data:/app/private-releases

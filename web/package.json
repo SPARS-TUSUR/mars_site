@@ -13,7 +13,9 @@
     "test:watch": "vitest",
     "payload": "payload",
     "generate:importmap": "payload generate:importmap",
-    "generate:types": "payload generate:types"
+    "generate:types": "payload generate:types",
+    "seed": "payload run scripts/seed.ts",
+    "seed:dry": "payload run scripts/seed.ts -- --dry"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.89.0",
