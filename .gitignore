@@ -1,4 +1,6 @@
 .worktrees/
+deploy/build/
+deploy/*.tar.gz
 
 # Application dependencies and build output
 web/node_modules/

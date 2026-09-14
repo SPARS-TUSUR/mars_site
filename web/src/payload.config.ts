@@ -11,7 +11,7 @@ import { DownloadRequests } from './collections/DownloadRequests'
 import { Releases } from './collections/Releases'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
-import { seedSite } from './lib/seed'
+import { ensureInitialAdmin, seedSite } from './lib/seed'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -22,6 +22,7 @@ export default buildConfig({
       const existing = await payload.count({ collection: 'content-items', overrideAccess: true })
       if (existing.totalDocs === 0) await seedSite(payload)
     }
+    await ensureInitialAdmin(payload)
   },
   admin: {
     user: Users.slug,

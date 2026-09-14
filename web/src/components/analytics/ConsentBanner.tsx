@@ -7,13 +7,13 @@ import { readAnalyticsConsent, writeAnalyticsConsent } from '@/lib/analytics/con
 export function ConsentBanner() {
   const [open, setOpen] = useState(false)
   useEffect(() => {
-    setOpen(readAnalyticsConsent() === 'unknown')
+    const initial = window.setTimeout(() => setOpen(readAnalyticsConsent() === 'unknown'), 0)
     const reopen = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null
       if (target?.closest('[data-consent-settings]')) setOpen(true)
     }
     document.addEventListener('click', reopen)
-    return () => document.removeEventListener('click', reopen)
+    return () => { window.clearTimeout(initial); document.removeEventListener('click', reopen) }
   }, [])
   if (!open) return null
   const choose = (value: 'accepted' | 'rejected') => { writeAnalyticsConsent(value); setOpen(false) }

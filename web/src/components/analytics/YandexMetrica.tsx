@@ -23,7 +23,7 @@ export function YandexMetrica({ counterId }: { counterId?: string }) {
       }
       if (!id || disposed) return
       window.__MARS_METRICA_ID__ = id
-      window.ym = window.ym || function () { (window.ym!.a = window.ym!.a || []).push(arguments) }
+      window.ym = window.ym || function (...args: unknown[]) { (window.ym!.a = window.ym!.a || []).push(args) }
       window.ym.l = Date.now()
       window.ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true })
       const script = document.createElement('script')

@@ -4,7 +4,7 @@ export type AnalyticsGoal = 'download_form_open' | 'download_form_submit' | 'dis
 
 declare global {
   interface Window {
-    ym?: ((id: number, method: string, goal?: string | Record<string, unknown>, params?: Record<string, unknown>) => void) & { a?: IArguments[]; l?: number }
+    ym?: ((id: number, method: string, ...args: unknown[]) => void) & { a?: unknown[][]; l?: number }
     __MARS_METRICA_ID__?: number
   }
 }

@@ -24,3 +24,11 @@ export async function seedSite(payload: BasePayload, baseDir = process.cwd()) {
   const installer = path.join(dataDir, 'mars-setup.exe')
   if (!releases.docs.length) await payload.create({ collection: 'releases', overrideAccess: true, filePath: installer, data: { version: '2026.09', platform: 'windows', releaseDate: '2026-09-14T00:00:00.000Z', changelog: 'Перенесённая актуальная версия дистрибутива.', checksum: 'cb3a460abe07a8011046eb412b386dd69122ce2fb423daaaeaaeffe00d04a9d0', active: true, _status: 'published' } })
 }
+
+export async function ensureInitialAdmin(payload: BasePayload) {
+  const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase()
+  const password = process.env.SEED_ADMIN_PASSWORD
+  if (!email || !password) return
+  const existing = await payload.count({ collection: 'users', overrideAccess: true })
+  if (existing.totalDocs === 0) await payload.create({ collection: 'users', overrideAccess: true, data: { email, password, role: 'admin', name: 'Администратор' } })
+}

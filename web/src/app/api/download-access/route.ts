@@ -29,7 +29,9 @@ export async function POST(request: Request) {
   const releases = await payload.find({ collection: 'releases', overrideAccess: true, limit: 1, sort: '-releaseDate', where: { and: [{ active: { equals: true } }, { _status: { equals: 'published' } }] } })
   const release = releases.docs[0]
   if (!release) return NextResponse.json({ error: 'Дистрибутив временно недоступен' }, { status: 503 })
-  const { consent: _consent, website: _website, ...fields } = parsed.data
+  const fields = { ...parsed.data }
+  delete (fields as Partial<typeof fields>).consent
+  delete (fields as Partial<typeof fields>).website
   const record = await payload.create({ collection: 'download-requests', overrideAccess: true, data: { ...fields, consentAcceptedAt: new Date().toISOString(), release: release.id } })
   const token = signDownloadGrant({ requestId: String(record.id), releaseId: String(release.id), expiresAt: Date.now() + 10 * 60 * 1000 })
   return NextResponse.json({ downloadUrl: `/api/download/${token}` }, { headers: { 'Cache-Control': 'no-store' } })

@@ -29,6 +29,8 @@ services:
       MEDIA_DIR: /app/media
       RELEASES_DIR: /app/private-releases
       AUTO_SEED: ${AUTO_SEED:-true}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
     volumes:
       - media_data:/app/media
       - releases_data:/app/private-releases

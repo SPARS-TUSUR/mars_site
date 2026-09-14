@@ -2,7 +2,7 @@ import config from '@payload-config'
 import { access, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { getPayload } from 'payload'
-import { seedSite } from '../src/lib/seed'
+import { ensureInitialAdmin, seedSite } from '../src/lib/seed'
 
 const baseDir = process.cwd()
 if (process.argv.includes('--dry')) {
@@ -12,6 +12,7 @@ if (process.argv.includes('--dry')) {
 } else {
   const payload = await getPayload({ config })
   await seedSite(payload, baseDir)
+  await ensureInitialAdmin(payload)
   console.info('MARS seed completed.')
   await payload.destroy()
 }
