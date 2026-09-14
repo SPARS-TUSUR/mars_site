@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { trackGoal } from '@/lib/analytics/events'
 
 type Status = { type: 'idle' | 'loading' | 'error' | 'ready'; message?: string; url?: string }
 
@@ -10,10 +11,12 @@ export function DownloadForm() {
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState<Status>({ type: 'idle' })
   const organizationRequired = organizationType === 'company' || organizationType === 'education'
+  useEffect(() => { trackGoal('download_form_open') }, [])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setStatus({ type: 'loading' })
+    trackGoal('download_form_submit')
     const form = new FormData(event.currentTarget)
     const body: Record<string, unknown> = Object.fromEntries(form.entries())
     body.consent = consent
@@ -42,7 +45,7 @@ export function DownloadForm() {
     </div>
     <label className="download-form__consent"><input type="checkbox" name="consent" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>Даю согласие на обработку персональных данных в соответствии с <Link href="/privacy">политикой конфиденциальности</Link>.</span></label>
     {status.type === 'error' && <p className="form-message form-message--error" role="alert">{status.message}</p>}
-    {status.type === 'ready' && status.url ? <a className="button button--primary download-form__submit" href={status.url}>Скачать файл <span aria-hidden="true">↓</span></a> : <button className="button button--primary download-form__submit" type="submit" disabled={!consent || status.type === 'loading'}>{status.type === 'loading' ? 'Подготавливаем…' : 'Получить дистрибутив'} <span aria-hidden="true">→</span></button>}
+    {status.type === 'ready' && status.url ? <a className="button button--primary download-form__submit" href={status.url} onClick={() => trackGoal('distribution_download')}>Скачать файл <span aria-hidden="true">↓</span></a> : <button className="button button--primary download-form__submit" type="submit" disabled={!consent || status.type === 'loading'}>{status.type === 'loading' ? 'Подготавливаем…' : 'Получить дистрибутив'} <span aria-hidden="true">→</span></button>}
     <p className="download-form__note">Ссылка действует 10 минут и предназначена для одного скачивания.</p>
   </form>
 }

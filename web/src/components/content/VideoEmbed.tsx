@@ -1,5 +1,7 @@
 'use client'
 
+import { trackGoal } from '@/lib/analytics/events'
+
 function safeVideoUrl(value: string) {
   try {
     const url = new URL(value)
@@ -11,5 +13,5 @@ function safeVideoUrl(value: string) {
 export function VideoEmbed({ url, title }: { url: string; title: string }) {
   const safeUrl = safeVideoUrl(url)
   if (!safeUrl) return null
-  return <div className="video-embed"><iframe src={safeUrl} title={title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div>
+  return <div className="video-embed"><iframe src={safeUrl} title={title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen onLoad={() => trackGoal('video_start')} /></div>
 }

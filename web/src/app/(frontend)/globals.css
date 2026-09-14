@@ -166,6 +166,9 @@ img { display: block; max-width: 100%; }
 .download-form__submit:disabled { opacity: .38; cursor: not-allowed; transform: none; box-shadow: none; }
 .download-form__note { margin: 13px 0 0; color: #617e8e; font-size: .69rem; text-align: center; }
 .form-message { padding: 12px 14px; margin: 20px 0 -10px; border-radius: 10px; font-size: .82rem; }.form-message--error { color: #ffc2c2; background: rgba(255,91,91,.1); }
+.consent-banner { position: fixed; z-index: 200; right: 20px; bottom: 20px; left: 20px; max-width: 1120px; display: flex; align-items: center; justify-content: space-between; gap: 35px; margin: auto; padding: 22px 24px; border: 1px solid rgba(77,204,246,.28); border-radius: 20px; background: rgba(7,20,29,.94); box-shadow: 0 25px 90px rgba(0,0,0,.6); backdrop-filter: blur(20px); }
+.consent-banner strong { font-size: .94rem; }.consent-banner p { max-width: 650px; margin: 7px 0 0; color: #91a9b8; font-size: .78rem; line-height: 1.55; }.consent-banner p a { color: var(--cyan); text-decoration: underline; }
+.consent-banner__actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }.consent-banner__actions > button:first-child { padding: 12px 15px; border: 0; color: #9bb1bf; background: transparent; cursor: pointer; }.consent-banner .button { min-height: 45px; padding-inline: 16px; font-size: .76rem; cursor: pointer; }
 
 @keyframes window-float { 0%,100% { transform: perspective(1600px) rotateY(-5deg) rotateX(2deg) translateY(0); } 50% { transform: perspective(1600px) rotateY(-4deg) rotateX(1.5deg) translateY(-10px); } }
 @keyframes signal-draw { from { stroke-dashoffset: 340; } to { stroke-dashoffset: -340; } }
@@ -266,6 +269,9 @@ img { display: block; max-width: 100%; }
   .download-form { padding: 25px 18px; border-radius: 20px; }
   .download-form__grid { grid-template-columns: 1fr; }
   .download-form__wide { grid-column: auto; }
+  .consent-banner { align-items: stretch; flex-direction: column; gap: 15px; padding: 19px; }
+  .consent-banner__actions { display: grid; grid-template-columns: 1fr; }
+  .consent-banner__actions > button:first-child { order: 2; }
 }
 @keyframes window-float-mobile { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @media (prefers-reduced-motion: reduce) {

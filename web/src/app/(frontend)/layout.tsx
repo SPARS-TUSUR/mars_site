@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import './globals.css'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { ConsentBanner } from '@/components/analytics/ConsentBanner'
+import { YandexMetrica } from '@/components/analytics/YandexMetrica'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru">
-      <body><SiteHeader /><div className="page">{children}</div><SiteFooter /></body>
+      <body><SiteHeader /><div className="page">{children}</div><SiteFooter /><ConsentBanner /><YandexMetrica counterId={process.env.NEXT_PUBLIC_YANDEX_METRICA_ID} /></body>
     </html>
   )
 }
