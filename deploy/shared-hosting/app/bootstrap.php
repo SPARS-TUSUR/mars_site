@@ -17,6 +17,7 @@ function db(): PDO {
 function boot_database(): void {
     if (!is_dir(storage_path())) mkdir(storage_path(), 0700, true);
     if (!is_dir(storage_path('releases'))) mkdir(storage_path('releases'), 0700, true);
+    if (!is_dir(storage_path('media'))) mkdir(storage_path('media'), 0700, true);
     if (!is_dir(storage_path('sessions'))) mkdir(storage_path('sessions'), 0700, true);
     if (session_status() === PHP_SESSION_NONE) {
         ini_set('session.save_path', storage_path('sessions'));
@@ -25,6 +26,10 @@ function boot_database(): void {
         ini_set('session.cookie_samesite', 'Lax');
     }
     db()->exec((string) file_get_contents(__DIR__ . '/schema.sql'));
+    $contentColumns = array_column(db()->query('PRAGMA table_info(content)')->fetchAll(), 'name');
+    if (!in_array('cover_filename', $contentColumns, true)) db()->exec("ALTER TABLE content ADD COLUMN cover_filename TEXT NOT NULL DEFAULT ''");
+    if (!in_array('cover_alt', $contentColumns, true)) db()->exec("ALTER TABLE content ADD COLUMN cover_alt TEXT NOT NULL DEFAULT ''");
+    if (!in_array('video_url', $contentColumns, true)) db()->exec("ALTER TABLE content ADD COLUMN video_url TEXT NOT NULL DEFAULT ''");
     if ((int) db()->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) {
         $statement = db()->prepare('INSERT INTO users(email,password_hash,created_at) VALUES(?,?,?)');
         $statement->execute([app_config('admin_email'), app_config('admin_password_hash'), gmdate('c')]);
@@ -50,5 +55,20 @@ function csrf_token(): string { if (session_status() !== PHP_SESSION_ACTIVE) ses
 function require_admin(): void { if (session_status() !== PHP_SESSION_ACTIVE) session_start(); if (empty($_SESSION['admin'])) { header('Location: /admin/'); exit; } }
 function check_csrf(): void { if (!hash_equals($_SESSION['csrf'] ?? '', (string) ($_POST['csrf'] ?? ''))) { http_response_code(403); exit('Некорректный CSRF-токен'); } }
 function h(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+function video_embed_url(string $value): ?string {
+    $value = trim($value);
+    if ($value === '' || !filter_var($value, FILTER_VALIDATE_URL)) return null;
+    $parts = parse_url($value); $host = strtolower((string) ($parts['host'] ?? '')); $path = (string) ($parts['path'] ?? '');
+    if (in_array($host, ['youtube.com','www.youtube.com','m.youtube.com','youtu.be','www.youtu.be','youtube-nocookie.com','www.youtube-nocookie.com'], true)) {
+        $id = '';
+        if (str_contains($host, 'youtu.be')) $id = trim($path, '/');
+        elseif (preg_match('#/(?:embed|shorts)/([A-Za-z0-9_-]{6,})#', $path, $match)) $id = $match[1];
+        else { parse_str((string) ($parts['query'] ?? ''), $query); $id = (string) ($query['v'] ?? ''); }
+        return preg_match('/^[A-Za-z0-9_-]{6,}$/', $id) ? 'https://www.youtube-nocookie.com/embed/' . $id : null;
+    }
+    if (in_array($host, ['rutube.ru','www.rutube.ru'], true) && preg_match('#/(?:video|play/embed)/([A-Za-z0-9_-]+)#', $path, $match)) return 'https://rutube.ru/play/embed/' . $match[1];
+    if (in_array($host, ['vk.com','www.vk.com','vkvideo.ru','www.vkvideo.ru'], true) && str_ends_with($path, '/video_ext.php')) return $value;
+    return null;
+}
 
 boot_database();

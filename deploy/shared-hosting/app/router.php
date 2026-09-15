@@ -14,6 +14,7 @@ if ($file && str_starts_with($file, realpath($root)) && is_file($file)) {
 if ($path === '/api/download-access') { $_GET['action'] = 'access'; require $root . '/api.php'; return true; }
 if (preg_match('#^/api/download/([^/]+)$#', $path, $match)) { $_GET['action'] = 'download'; $_GET['token'] = $match[1]; require $root . '/api.php'; return true; }
 if ($path === '/api/globals/site-settings') { $_GET['action'] = 'settings'; require $root . '/api.php'; return true; }
+if (preg_match('#^/media/([^/]+)$#', $path, $match)) { $_GET['file'] = $match[1]; require $root . '/media.php'; return true; }
 if (preg_match('#^/(materials|projects|news|help|examples)/?$#', $path, $match)) { $_GET['section'] = $match[1]; require $root . '/content.php'; return true; }
 if (preg_match('#^/materials/([^/]+)/?$#', $path, $match)) { $_GET['slug'] = $match[1]; require $root . '/content.php'; return true; }
 if ($path === '/admin' || $path === '/admin/') { require $root . '/admin/index.php'; return true; }
