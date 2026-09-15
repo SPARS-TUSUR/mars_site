@@ -24,7 +24,7 @@ export function ProductGallery() {
           </div>
           <Reveal className={`gallery-stage${active.light ? ' gallery-stage--light' : ''}`}>
             {active.light && <span className="gallery-stage__theme">Светлая тема</span>}
-            <Image key={active.id} src={active.src} alt={active.alt} width={active.width} height={active.height} />
+            <Image key={active.id} src={active.src} alt={active.alt} width={active.width} height={active.height} unoptimized />
             <div className="gallery-stage__caption"><strong>{active.title}</strong><span>{active.copy}</span></div>
           </Reveal>
         </div>

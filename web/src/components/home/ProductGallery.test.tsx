@@ -17,6 +17,6 @@ describe('ProductGallery', () => {
 
     expect(light).toHaveAttribute('aria-pressed', 'true')
     expect(signals).toHaveAttribute('aria-pressed', 'false')
-    expect(screen.getByRole('img', { name: /логическая модель в светлой теме/i })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /логическая модель в светлой теме/i })).toHaveAttribute('src', '/images/mars-interface.webp')
   })
 })

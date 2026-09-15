@@ -44,6 +44,10 @@ test('sticky header leaves anchored sections visible and product gallery is inte
   const visualPaths = await page.locator('.capability-card__visual').evaluateAll((elements) => elements.map((element) => element.innerHTML))
   expect(new Set(visualPaths).size).toBe(4)
 
-  await page.getByRole('button', { name: 'Светлая тема' }).click()
-  await expect(page.getByRole('img', { name: /логическая модель в светлой теме/i })).toBeVisible()
+  for (const name of ['Схема системы', 'Светлая тема', 'Анализ сигналов']) {
+    await page.getByRole('button', { name }).click()
+    const image = page.locator('.gallery-stage img')
+    await expect(image).toBeVisible()
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
+  }
 })
