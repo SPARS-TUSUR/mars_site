@@ -11,3 +11,24 @@ it.each([1, 2, 3, 7])('renders %i items without requiring editor coordinates', (
   expect(screen.getAllByRole('article')).toHaveLength(count)
   expect(screen.getAllByTestId('cover-fallback')).toHaveLength(count)
 })
+
+it('renders curated MARS layers for the AVO example', () => {
+  render(<ContentGrid items={[{
+    id: 'avo', kind: 'example', title: 'Управление АВО', slug: 'projectile-motion',
+  }]} />)
+
+  expect(screen.getAllByTestId('project-preview-image')).toHaveLength(3)
+  expect(screen.getByText('Логический')).toBeInTheDocument()
+  expect(screen.getByText('Объектный')).toBeInTheDocument()
+  expect(screen.getByText('Визуальный · live')).toBeInTheDocument()
+})
+
+it('renders object and live visual layers for the vessel example', () => {
+  render(<ContentGrid items={[{
+    id: 'vessel', kind: 'example', title: 'Заполнение ёмкости', slug: 'rlc-time-domain',
+  }]} />)
+
+  expect(screen.getAllByTestId('project-preview-image')).toHaveLength(2)
+  expect(screen.getByText('Объектная схема')).toBeInTheDocument()
+  expect(screen.getByText('Визуальный слой · live')).toBeInTheDocument()
+})

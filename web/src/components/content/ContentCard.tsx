@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { normalizeCardPresentation } from '@/lib/content'
+import { ProjectPreview, projectPreviews } from './ProjectPreview'
 import type { ContentItemData } from './types'
 
 const kindNames: Record<ContentItemData['kind'], string> = {
@@ -17,10 +18,11 @@ export function ContentCard({ item }: { item: ContentItemData }) {
     cover,
     attachmentName: attachment?.filename,
   })
+  const preview = item.kind === 'example' ? projectPreviews[item.slug] : null
   return (
-    <article className="content-card" data-variant={presentation.variant}>
+    <article className="content-card" data-variant={presentation.variant} data-preview={preview?.mode}>
       <Link href={`/materials/${item.slug}`} className="content-card__cover" tabIndex={-1} aria-hidden="true">
-        {cover?.url ? <Image src={cover.url} alt="" fill sizes="(max-width: 700px) 100vw, 40vw" /> : (
+        {preview ? <ProjectPreview slug={item.slug} /> : cover?.url ? <Image src={cover.url} alt="" fill sizes="(max-width: 700px) 100vw, 40vw" /> : (
           <span className="content-card__fallback" data-testid="cover-fallback"><i />МАРС</span>
         )}
       </Link>
