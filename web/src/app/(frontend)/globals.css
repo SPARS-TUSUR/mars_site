@@ -149,6 +149,7 @@ img { display: block; max-width: 100%; }
 .project-preview__layer img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; transition: none; }
 .project-preview__label { position: absolute; z-index: 3; top: 9px; left: 10px; padding: 5px 8px; border: 1px solid rgba(77,216,255,.2); border-radius: 7px; color: #cceef8; background: rgba(3,18,27,.96); font-size: .54rem; font-weight: 650; letter-spacing: .03em; }
 .project-preview--single .project-preview__layer { inset: 0; border: 0; border-radius: 0; box-shadow: none; }
+.project-preview--dc-circuit .project-preview__layer img { transform: scale(1.28); transform-origin: 14% 30%; }
 .project-preview--layers-3 { perspective: 900px; }
 .project-preview--layers-3 .project-preview__layer { width: 79%; height: 73%; left: 12%; top: 10%; opacity: calc(.62 + var(--layer-index) * .18); transform: translate3d(calc(var(--layer-index) * 4%),calc(var(--layer-index) * 12%),calc(var(--layer-index) * 1px)) rotateX(57deg) rotateZ(-2deg); transform-origin: center top; }
 .content-card:hover .project-preview--layers-3 .project-preview__layer { transform: translate3d(calc(var(--layer-index) * 5%),calc(var(--layer-index) * 16%),calc(var(--layer-index) * 1px)) rotateX(51deg) rotateZ(-1deg); }

@@ -43,7 +43,7 @@ export function ProjectPreview({ slug }: { slug: string }) {
   if (!preview) return null
 
   return (
-    <span className={`project-preview project-preview--${preview.mode}`} data-preview={preview.mode}>
+    <span className={`project-preview project-preview--${preview.mode} project-preview--${slug}`} data-preview={preview.mode}>
       {preview.layers.map((layer, index) => (
         <span className="project-preview__layer" key={layer.src} style={{ '--layer-index': index } as CSSProperties}>
           <Image src={layer.src} alt={layer.alt} fill sizes="(max-width: 700px) 100vw, 60vw" data-testid="project-preview-image" />

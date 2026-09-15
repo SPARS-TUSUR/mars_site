@@ -32,3 +32,11 @@ it('renders object and live visual layers for the vessel example', () => {
   expect(screen.getByText('Объектная схема')).toBeInTheDocument()
   expect(screen.getByText('Визуальный слой · live')).toBeInTheDocument()
 })
+
+it('marks the RLC preview for a tighter image composition', () => {
+  render(<ContentGrid items={[{
+    id: 'rlc', kind: 'example', title: 'Переходный процесс в RLC-цепи', slug: 'dc-circuit',
+  }]} />)
+
+  expect(screen.getByTestId('project-preview-image').closest('.project-preview')).toHaveClass('project-preview--dc-circuit')
+})
