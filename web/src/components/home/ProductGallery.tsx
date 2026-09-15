@@ -11,7 +11,8 @@ export function ProductGallery() {
             <Image src="/images/mars-oscilloscope.webp" alt="Осциллограммы переходных процессов в СМ МАРС" width={1500} height={806} />
             <div><strong>Анализ сигналов</strong><span>Сопоставляйте результаты в реальном времени</span></div>
           </Reveal>
-          <Reveal className="gallery-shot" delay={.1}>
+          <Reveal className="gallery-shot gallery-shot--light" delay={.1}>
+            <span className="gallery-shot__theme">Светлая тема</span>
             <Image src="/images/mars-interface.webp" alt="Логическая модель в СМ МАРС" width={1200} height={760} />
             <div><strong>Логические модели</strong><span>Стройте и проверяйте алгоритмы визуально</span></div>
           </Reveal>

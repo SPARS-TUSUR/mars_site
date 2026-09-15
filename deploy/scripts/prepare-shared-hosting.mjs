@@ -25,6 +25,7 @@ for (const page of staticPages) {
 }
 await cp(path.join(web, '.next', 'static'), path.join(publicRoot, '_next', 'static'), { recursive: true })
 await cp(path.join(web, 'public', 'images'), path.join(publicRoot, 'images'), { recursive: true })
+await cp(path.join(web, 'public', 'fonts'), path.join(publicRoot, 'fonts'), { recursive: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'public_html'), publicRoot, { recursive: true, force: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'app'), appRoot, { recursive: true })
 await cp(path.join(web, 'seed-data', 'content.json'), path.join(appRoot, 'content.json'))

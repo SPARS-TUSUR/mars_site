@@ -14,3 +14,19 @@ test('reduced motion disables long animations', async ({ page }) => {
   const duration = await page.locator('.app-window--hero').evaluate((element) => getComputedStyle(element).animationDuration)
   expect(Number.parseFloat(duration)).toBeLessThanOrEqual(.001)
 })
+
+test('desktop hero keeps copy clear of the product window and avoids perpetual motion', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/')
+  const [copy, visual] = await Promise.all([
+    page.locator('.hero h1').boundingBox(),
+    page.locator('.hero__visual').boundingBox(),
+  ])
+  expect(copy).not.toBeNull()
+  expect(visual).not.toBeNull()
+  expect(copy!.x + copy!.width).toBeLessThanOrEqual(visual!.x)
+  const headingFits = await page.locator('.hero h1').evaluate((element) => element.scrollWidth <= element.clientWidth)
+  expect(headingFits).toBe(true)
+  const animation = await page.locator('.app-window--hero').evaluate((element) => getComputedStyle(element).animationName)
+  expect(animation).toBe('none')
+})
