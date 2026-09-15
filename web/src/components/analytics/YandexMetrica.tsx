@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { readAnalyticsConsent } from '@/lib/analytics/consent'
+import { shouldLoadAnalytics } from '@/lib/analytics/consent'
 
 function numeric(value: unknown) {
   const text = String(value || '').trim()
@@ -12,7 +12,7 @@ export function YandexMetrica({ counterId }: { counterId?: string }) {
   useEffect(() => {
     let disposed = false
     async function load() {
-      if (readAnalyticsConsent() !== 'accepted' || document.querySelector('script[data-mars-metrica]')) return
+      if (!shouldLoadAnalytics() || document.querySelector('script[data-mars-metrica]')) return
       let id = numeric(counterId)
       if (!id) {
         try {

@@ -31,6 +31,16 @@ it('loads Yandex Metrica on dynamic pages only after analytics consent', () => {
   const content = read('deploy/shared-hosting/public_html/content.php')
 
   expect(content).toContain('mars.analytics-consent.v1')
+  expect(content).toContain("consent==='accepted'")
+  expect(content).toContain("params.get('_ym_debug')")
+  expect(content).toContain("params.get('_ym_status-check')")
+  expect(content).toContain('mars:consent-change')
   expect(content).toContain('mc.yandex.ru/metrika/tag.js')
   expect(content).toContain("trackLinks:true")
+})
+
+it('links the connected counter to its private Yandex dashboard', () => {
+  const admin = read('deploy/shared-hosting/public_html/admin/index.php')
+  expect(admin).toContain('https://metrika.yandex.ru/dashboard?id=')
+  expect(admin).toContain('Открыть статистику')
 })

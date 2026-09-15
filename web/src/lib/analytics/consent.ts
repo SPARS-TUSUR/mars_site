@@ -11,3 +11,9 @@ export function writeAnalyticsConsent(state: Exclude<ConsentState, 'unknown'>) {
   window.localStorage.setItem(key, state)
   window.dispatchEvent(new CustomEvent('mars:consent-change', { detail: state }))
 }
+
+export function shouldLoadAnalytics() {
+  if (typeof window === 'undefined') return false
+  const debug = new URLSearchParams(window.location.search).get('_ym_debug')
+  return readAnalyticsConsent() === 'accepted' || debug === '1' || debug === '2' || /^\d+$/.test(new URLSearchParams(window.location.search).get('_ym_status-check') || '')
+}
