@@ -30,3 +30,20 @@ test('desktop hero keeps copy clear of the product window and avoids perpetual m
   const animation = await page.locator('.app-window--hero').evaluate((element) => getComputedStyle(element).animationName)
   expect(animation).toBe('none')
 })
+
+test('sticky header leaves anchored sections visible and product gallery is interactive', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/')
+
+  const headerHeight = await page.locator('.site-header__inner').evaluate((element) => element.getBoundingClientRect().height)
+  const scrollMargin = await page.locator('#capabilities').evaluate((element) => Number.parseFloat(getComputedStyle(element).scrollMarginTop))
+  expect(headerHeight).toBeLessThanOrEqual(84)
+  expect(scrollMargin).toBeGreaterThanOrEqual(headerHeight + 20)
+
+  await expect(page.locator('.capability-card__visual')).toHaveCount(4)
+  const visualPaths = await page.locator('.capability-card__visual').evaluateAll((elements) => elements.map((element) => element.innerHTML))
+  expect(new Set(visualPaths).size).toBe(4)
+
+  await page.getByRole('button', { name: 'Светлая тема' }).click()
+  await expect(page.getByRole('img', { name: /логическая модель в светлой теме/i })).toBeVisible()
+})
