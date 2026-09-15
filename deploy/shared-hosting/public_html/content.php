@@ -16,7 +16,7 @@ if ($slug !== '') {
 $css = '';
 foreach (glob(__DIR__ . '/_next/static/chunks/*.css') ?: [] as $candidate) if (str_contains((string) file_get_contents($candidate), '.content-card')) { $css = $candidate; break; }
 $projectPreviews = [
-    'dc-circuit' => ['mode'=>'single','layers'=>[['src'=>'/images/examples/rlc-object.webp','alt'=>'RLC-цепь в среде моделирования МАРС']]],
+    'dc-circuit' => ['mode'=>'single','layers'=>[['src'=>'/images/examples/rlc-object-aero.webp','alt'=>'RLC-цепь в среде моделирования МАРС']]],
     'projectile-motion' => ['mode'=>'layers-3','layers'=>[
         ['src'=>'/images/examples/avo-logical.webp','alt'=>'Логический уровень модели АВО','label'=>'Логический'],
         ['src'=>'/images/examples/avo-object.webp','alt'=>'Объектный уровень модели АВО','label'=>'Объектный'],

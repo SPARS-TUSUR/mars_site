@@ -15,7 +15,7 @@ type Preview = {
 export const projectPreviews: Record<string, Preview> = {
   'dc-circuit': {
     mode: 'single',
-    layers: [{ src: '/images/examples/rlc-object.webp', alt: 'RLC-цепь в среде моделирования МАРС' }],
+    layers: [{ src: '/images/examples/rlc-object-aero.webp', alt: 'RLC-цепь в среде моделирования МАРС' }],
   },
   'projectile-motion': {
     mode: 'layers-3',
