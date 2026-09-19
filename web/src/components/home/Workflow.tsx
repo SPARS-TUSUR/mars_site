@@ -86,7 +86,7 @@ export function Workflow() {
             <div className="workflow__stage-body">
               {activeStep === 0 && (
                 <div className="workflow-preview workflow-preview--build">
-                  <svg viewBox="0 0 460 250" className="workflow-preview__svg" preserveAspectRatio="xMidYMid meet">
+                  <svg viewBox="0 0 500 240" className="workflow-preview__svg" preserveAspectRatio="xMidYMid meet">
                     <defs>
                       <linearGradient id="wf-wire" x1="0" x2="1">
                         <stop stopColor="#20d6ff" />
@@ -101,69 +101,131 @@ export function Workflow() {
                       </filter>
                     </defs>
 
-                    {/* Circuit connections */}
+                    {/* TOP SIGNAL RAIL (Y=65) */}
                     <path
-                      d="M80 125 H150 V80 H230 V125 H310 V125 H380"
+                      d="M 60 65 H 120 M 170 65 H 205 M 265 65 H 325 H 410 V 85"
                       fill="none"
-                      stroke="rgba(32, 214, 255, 0.4)"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M230 80 V175 H310"
-                      fill="none"
-                      stroke="rgba(49, 230, 164, 0.4)"
+                      stroke="#20d6ff"
                       strokeWidth="2"
                     />
 
-                    {/* Flowing animated pulse */}
-                    <circle r="4" fill="#20d6ff" filter="url(#wf-glow)">
+                    {/* BOTTOM RETURN RAIL (Y=185) - CLOSED LOOP */}
+                    <path
+                      d="M 60 185 H 325 H 410 V 165"
+                      fill="none"
+                      stroke="#20d6ff"
+                      strokeWidth="2"
+                    />
+
+                    {/* CAPACITOR PARALLEL BRANCH (X=325) */}
+                    <path
+                      d="M 325 65 V 110 M 325 130 V 185"
+                      fill="none"
+                      stroke="#31e6a4"
+                      strokeWidth="2"
+                    />
+
+                    {/* GND / GROUND SYMBOL */}
+                    <path
+                      d="M 190 185 V 202 M 175 202 H 205 M 180 207 H 200 M 185 212 H 195"
+                      fill="none"
+                      stroke="#7ba0b5"
+                      strokeWidth="1.5"
+                    />
+                    <text x="190" y="224" textAnchor="middle" fill="#7ba0b5" fontSize="8" fontWeight="bold">GND (Общий)</text>
+
+                    {/* JUNCTION NODES */}
+                    <circle cx="325" cy="65" r="4" fill="#20d6ff" />
+                    <text x="325" y="55" textAnchor="middle" fill="#20d6ff" fontSize="8" fontWeight="bold">Узел 1</text>
+                    <circle cx="325" cy="185" r="4" fill="#20d6ff" />
+                    <text x="325" y="198" textAnchor="middle" fill="#20d6ff" fontSize="8" fontWeight="bold">Узел 0</text>
+
+                    {/* CLOSED LOOP ANIMATED PULSES */}
+                    {/* Loop 1: Through R, L and Capacitor back to Source */}
+                    <circle r="3.5" fill="#20d6ff" filter="url(#wf-glow)">
                       <animateMotion
-                        dur="4s"
+                        dur="4.5s"
                         repeatCount="indefinite"
-                        path="M80 125 H150 V80 H230 V125 H310 V125 H380"
+                        path="M 60 185 V 65 H 325 V 185 H 60"
                       />
                     </circle>
-                    <circle r="4" fill="#31e6a4" filter="url(#wf-glow)">
+                    <circle r="3.5" fill="#31e6a4" filter="url(#wf-glow)">
                       <animateMotion
-                        dur="3.2s"
+                        dur="4.5s"
+                        begin="2.25s"
+                        repeatCount="indefinite"
+                        path="M 60 185 V 65 H 325 V 185 H 60"
+                      />
+                    </circle>
+                    {/* Loop 2: Branch into Scope */}
+                    <circle r="3" fill="#31e6a4" filter="url(#wf-glow)">
+                      <animateMotion
+                        dur="5s"
                         begin="1s"
                         repeatCount="indefinite"
-                        path="M150 80 H230 V175 H310"
+                        path="M 325 65 H 410 V 185 H 325"
                       />
                     </circle>
 
-                    {/* Block 1: Source */}
-                    <g transform="translate(30, 95)" className="wf-node">
-                      <rect width="70" height="60" rx="8" fill="#091b26" stroke="#20d6ff" strokeWidth="1.5" />
-                      <circle cx="35" cy="30" r="16" fill="none" stroke="rgba(32,214,255,0.4)" strokeWidth="1.5" />
-                      <text x="35" y="34" textAnchor="middle" fill="#edf8ff" fontSize="10" fontWeight="bold">E(t)</text>
-                      <text x="35" y="74" textAnchor="middle" fill="#7ba0b5" fontSize="9">Источник</text>
+                    {/* COMPONENT 1: SOURCE E(t) */}
+                    <g transform="translate(60, 125)">
+                      <line x1="0" y1="-60" x2="0" y2="-24" stroke="#20d6ff" strokeWidth="2" />
+                      <line x1="0" y1="24" x2="0" y2="60" stroke="#20d6ff" strokeWidth="2" />
+                      <circle cx="0" cy="0" r="24" fill="#091b26" stroke="#20d6ff" strokeWidth="2" />
+                      {/* Sine wave inside source */}
+                      <path d="M -12 0 Q -6 -10 0 0 T 12 0" fill="none" stroke="#20d6ff" strokeWidth="2" />
+                      <text x="-6" y="-12" fill="#31e6a4" fontSize="10" fontWeight="bold">+</text>
+                      <text x="-6" y="20" fill="#7ba0b5" fontSize="11" fontWeight="bold">−</text>
+                      <text x="0" y="38" textAnchor="middle" fill="#eff8ff" fontSize="9" fontWeight="bold">E(t) = 24V</text>
+                      <text x="0" y="48" textAnchor="middle" fill="#7ba0b5" fontSize="7.5">Источник</text>
                     </g>
 
-                    {/* Block 2: Inductor / Resistor */}
-                    <g transform="translate(195, 50)" className="wf-node">
-                      <rect width="70" height="60" rx="8" fill="#091b26" stroke="#20d6ff" strokeWidth="1.5" />
-                      <path d="M12 30 H22 C22 22 28 22 28 30 C28 22 34 22 34 30 C34 22 40 22 40 30 C40 22 46 22 46 30 H58" fill="none" stroke="#20d6ff" strokeWidth="1.5" />
-                      <text x="35" y="74" textAnchor="middle" fill="#7ba0b5" fontSize="9">Катушка L</text>
+                    {/* COMPONENT 2: RESISTOR R */}
+                    <g transform="translate(145, 65)">
+                      <rect x="-25" y="-10" width="50" height="20" rx="3" fill="#091b26" stroke="#20d6ff" strokeWidth="1.8" />
+                      <text x="0" y="-14" textAnchor="middle" fill="#eff8ff" fontSize="9" fontWeight="bold">R = 50 Ом</text>
+                      <text x="0" y="4" textAnchor="middle" fill="#20d6ff" fontSize="8" fontWeight="bold">R1</text>
                     </g>
 
-                    {/* Block 3: Capacitor */}
-                    <g transform="translate(195, 145)" className="wf-node">
-                      <rect width="70" height="60" rx="8" fill="#091b26" stroke="#31e6a4" strokeWidth="1.5" />
-                      <path d="M15 30 H32 M32 20 V40 M38 20 V40 M38 30 H55" fill="none" stroke="#31e6a4" strokeWidth="1.5" />
-                      <text x="35" y="74" textAnchor="middle" fill="#7ba0b5" fontSize="9">Конденсатор C</text>
+                    {/* COMPONENT 3: INDUCTOR L */}
+                    <g transform="translate(235, 65)">
+                      {/* 4 loops of coil */}
+                      <path
+                        d="M -30 0 C -30 -14 -15 -14 -15 0 C -15 -14 0 -14 0 0 C 0 -14 15 -14 15 0 C 15 -14 30 -14 30 0"
+                        fill="none"
+                        stroke="#20d6ff"
+                        strokeWidth="2"
+                      />
+                      <text x="0" y="-16" textAnchor="middle" fill="#eff8ff" fontSize="9" fontWeight="bold">L = 20 мГн</text>
+                      <text x="0" y="16" textAnchor="middle" fill="#7ba0b5" fontSize="8">Катушка L1</text>
                     </g>
 
-                    {/* Block 4: Scope */}
-                    <g transform="translate(360, 95)" className="wf-node">
-                      <rect width="70" height="60" rx="8" fill="#0c2331" stroke="#31e6a4" strokeWidth="2" />
-                      <path d="M15 30 Q28 15 35 30 T55 30" fill="none" stroke="#31e6a4" strokeWidth="2" />
-                      <text x="35" y="74" textAnchor="middle" fill="#31e6a4" fontSize="9" fontWeight="bold">HIL Измеритель</text>
+                    {/* COMPONENT 4: CAPACITOR C */}
+                    <g transform="translate(325, 120)">
+                      {/* Top plate */}
+                      <line x1="-18" y1="-6" x2="18" y2="-6" stroke="#31e6a4" strokeWidth="2.5" />
+                      {/* Bottom plate */}
+                      <line x1="-18" y1="6" x2="18" y2="6" stroke="#31e6a4" strokeWidth="2.5" />
+                      <text x="24" y="-2" fill="#eff8ff" fontSize="9" fontWeight="bold">C = 10 мкФ</text>
+                      <text x="24" y="9" fill="#31e6a4" fontSize="8">Конденсатор C1</text>
+                    </g>
+
+                    {/* COMPONENT 5: MEASUREMENT / HIL SCOPE */}
+                    <g transform="translate(410, 125)">
+                      <rect x="-35" y="-40" width="70" height="80" rx="10" fill="#081822" stroke="#31e6a4" strokeWidth="1.8" />
+                      <path d="M -20 0 Q -10 -18 0 0 T 20 0" fill="none" stroke="#31e6a4" strokeWidth="2" />
+                      <circle cx="-35" cy="-20" r="3" fill="#20d6ff" />
+                      <text x="-30" y="-17" fill="#20d6ff" fontSize="7" fontWeight="bold">V+</text>
+                      <circle cx="-35" cy="20" r="3" fill="#7ba0b5" />
+                      <text x="-30" y="23" fill="#7ba0b5" fontSize="7" fontWeight="bold">V−</text>
+                      <text x="0" y="22" textAnchor="middle" fill="#edf8ff" fontSize="8" fontWeight="bold">HIL Scope</text>
+                      <text x="0" y="32" textAnchor="middle" fill="#31e6a4" fontSize="7">U_out(t)</text>
                     </g>
                   </svg>
+
                   <div className="workflow-preview__badge">
-                    <span>Связь МПС: <b>АКТИВНА</b></span>
-                    <span>Узлов цепи: <b>14</b></span>
+                    <span>Контур: <b style={{ color: '#31e6a4' }}>ЗАМКНУТ (RLC-фильтр)</b></span>
+                    <span>Метод: <b>МКЦ (Метод компонентных цепей)</b></span>
                   </div>
                 </div>
               )}
