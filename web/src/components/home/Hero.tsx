@@ -1,8 +1,7 @@
-import Image from 'next/image'
-
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { SignalGrid } from '@/components/ui/SignalGrid'
+import { HeroWindow } from './HeroWindow'
 
 export function Hero() {
   return (
@@ -32,26 +31,10 @@ export function Hero() {
         </div>
 
         <Reveal delay={0.1} className="hero__visual">
-          <div className="app-window app-window--hero">
-            <div className="app-window__bar">
-              <span /><span /><span />
-              <p>СМ МАРС · Модель системы</p>
-              <b>LIVE</b>
-            </div>
-            <Image
-              src="/images/mars-schematic.webp"
-              alt="Интерфейс СМ МАРС со схемой моделируемой системы"
-              width={1500}
-              height={806}
-              priority
-            />
-            <div className="hero__scope" aria-hidden="true">
-              <span>ВЫХОДНОЙ СИГНАЛ</span>
-              <svg viewBox="0 0 240 52"><path d="M0 29 C14 5 25 48 40 27 S68 10 81 28 S108 45 123 25 S151 5 165 28 S193 48 207 25 S228 9 240 29" /></svg>
-            </div>
-          </div>
+          <HeroWindow />
         </Reveal>
       </div>
     </section>
   )
 }
+
