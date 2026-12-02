@@ -1,3 +1,5 @@
+import Script from 'next/script'
+
 import { Capabilities } from '@/components/home/Capabilities'
 import { Hero } from '@/components/home/Hero'
 import { ProductGallery } from '@/components/home/ProductGallery'
@@ -14,6 +16,7 @@ export default function HomePage() {
       <UseCases />
       <ProductGallery />
       <ResourceHighlights />
+      <Script src="/scripts/support-widget.js?v=orphys-20261019" strategy="afterInteractive" />
     </main>
   )
 }
