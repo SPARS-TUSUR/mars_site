@@ -40,10 +40,10 @@ export function DownloadForm() {
       {organizationRequired && <label className="download-form__wide"><span>Должность или роль</span><input name="position" autoComplete="organization-title" /></label>}
       <label><span>Электронная почта *</span><input name="email" type="email" autoComplete="email" required /></label>
       <label><span>Телефон</span><input name="phone" type="tel" autoComplete="tel" placeholder="+7 900 000-00-00" /></label>
-      <label className="download-form__wide"><span>Комментарий</span><textarea name="comment" rows={4} placeholder="Расскажите, для какой задачи планируете использовать СМ МАРС" /></label>
+      <label className="download-form__wide"><span>Комментарий</span><textarea name="comment" rows={4} placeholder="Расскажите, для какой задачи планируете использовать ORPHYS" /></label>
       <label className="honeypot" aria-hidden="true"><span>Сайт</span><input name="website" tabIndex={-1} autoComplete="off" /></label>
     </div>
-    <label className="download-form__consent"><input type="checkbox" name="consent" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>Даю согласие на обработку персональных данных в соответствии с <Link href="/privacy">политикой конфиденциальности</Link>.</span></label>
+    <label className="download-form__consent"><input type="checkbox" name="consent" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>Даю согласие на обработку персональных данных в соответствии с <Link href="/privacy/">политикой конфиденциальности</Link>.</span></label>
     {status.type === 'error' && <p className="form-message form-message--error" role="alert">{status.message}</p>}
     {status.type === 'ready' && status.url ? <a className="button button--primary download-form__submit" href={status.url} onClick={() => trackGoal('distribution_download')}>Скачать файл <span aria-hidden="true">↓</span></a> : <button className="button button--primary download-form__submit" type="submit" disabled={!consent || status.type === 'loading'}>{status.type === 'loading' ? 'Подготавливаем…' : 'Получить дистрибутив'} <span aria-hidden="true">→</span></button>}
     <p className="download-form__note">Ссылка действует 10 минут и предназначена для одного скачивания.</p>

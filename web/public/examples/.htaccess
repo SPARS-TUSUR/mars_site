@@ -1,0 +1,3 @@
+# The /examples URL is handled by content.php; models live below this directory.
+Options -Indexes
+DirectorySlash Off

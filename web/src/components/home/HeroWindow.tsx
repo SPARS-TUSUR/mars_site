@@ -1,95 +1,121 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useRef, useState } from 'react'
+import { useRef, type PointerEvent } from 'react'
 
-import { HeroScope } from './HeroScope'
+import styles from './HeroWindow.module.css'
+
+const scheme = '/images/examples/fractionation-aero-v2.webp'
+const description = 'Интерфейс ORPHYS с колонной фракционирования и обвязкой'
 
 export function HeroWindow() {
-  const containerRef = useRef<HTMLDivElement | null>(null)
-  const [tilt, setTilt] = useState({ rotateX: 1, rotateY: -2, glareX: 50, glareY: 50 })
-  const [isHovered, setIsHovered] = useState(false)
+  const viewer = useRef<HTMLDialogElement>(null)
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const el = containerRef.current
-    if (!el) return
+  function reflect(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const surface = event.currentTarget
+    const rect = surface.getBoundingClientRect()
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+    surface.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
+    surface.style.setProperty('--tilt-y', `${(x - 0.5) * 10}deg`)
+    surface.style.setProperty('--shine-x', `${x * 100}%`)
+    surface.style.setProperty('--shine-y', `${y * 100}%`)
+  }
 
-    const rect = el.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-
-    const normX = (x / rect.width) * 2 - 1
-    const normY = (y / rect.height) * 2 - 1
-
-    // Maximum tilt ±4.5 degrees
-    const rotateY = normX * 4.5
-    const rotateX = -normY * 4.5
-
-    const glareX = (x / rect.width) * 100
-    const glareY = (y / rect.height) * 100
-
-    setTilt({ rotateX, rotateY, glareX, glareY })
-  }, [])
-
-  const handleMouseLeave = useCallback(() => {
-    setIsHovered(false)
-    setTilt({ rotateX: 1, rotateY: -2, glareX: 50, glareY: 50 })
-  }, [])
-
-  const handleMouseEnter = useCallback(() => {
-    setIsHovered(true)
-  }, [])
+  function reset(event: PointerEvent<HTMLDivElement>) {
+    for (const prop of ['--tilt-x', '--tilt-y', '--shine-x', '--shine-y']) {
+      event.currentTarget.style.removeProperty(prop)
+    }
+  }
 
   return (
-    <div
-      ref={containerRef}
-      className="hero__window-container"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div
-        className="app-window app-window--hero"
-        style={{
-          transform: `perspective(1400px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-          transition: isHovered ? 'transform 0.12s ease-out' : 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)',
+    <>
+      <div className={styles.surface} onPointerMove={reflect} onPointerLeave={reset} onPointerCancel={reset}>
+        <figure className={`app-window ${styles.glass}`}>
+          <div className={styles.bar}>
+            <Image
+              className={styles.mark}
+              src="/images/branding/orphys-mark-v1.svg"
+              alt=""
+              width={24}
+              height={24}
+              unoptimized
+            />
+            <span>Блок фракционирования</span>
+            <button type="button" aria-label="Увеличить схему" onClick={() => viewer.current?.showModal()}>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+              </svg>
+            </button>
+          </div>
+          <Image
+            className={styles.scheme}
+            src={scheme}
+            alt={description}
+            width={4296}
+            height={2604}
+            priority
+            onClick={() => viewer.current?.showModal()}
+          />
+          <figcaption className={styles.comparison}>
+            <div className={styles.heading}>
+              <strong>Температура потоков, °C</strong>
+              <span>Номинальный режим</span>
+            </div>
+            <table aria-label="Сравнение температур с проектными данными при нагрузке 100 %, время 5 с">
+              <thead>
+                <tr>
+                  <th scope="col">Поток</th>
+                  <th scope="col">Проект</th>
+                  <th scope="col">ORPHYS</th>
+                  <th scope="col">Δ, °C</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Верх колонны</th>
+                  <td>46,83</td>
+                  <td>46,853</td>
+                  <td>+0,023</td>
+                </tr>
+                <tr>
+                  <th scope="row">Куб колонны</th>
+                  <td>101,78</td>
+                  <td>102,245</td>
+                  <td>+0,465</td>
+                </tr>
+              </tbody>
+            </table>
+          </figcaption>
+        </figure>
+      </div>
+      <dialog
+        ref={viewer}
+        aria-label="Блок фракционирования"
+        className={styles.viewer}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) viewer.current?.close()
         }}
       >
-        <div
-          className="app-window__glare"
-          style={{
-            background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(32, 214, 255, 0.14) 0%, transparent 65%)`,
-            opacity: isHovered ? 1 : 0.35,
-          }}
-          aria-hidden="true"
-        />
-
-        <div className="app-window__bar">
-          <div className="app-window__dots">
-            <span className="dot dot--close" />
-            <span className="dot dot--min" />
-            <span className="dot dot--max" />
-          </div>
-          <p>СМ МАРС · Модель системы (МПС активен)</p>
-          <div className="app-window__live-badge">
-            <span className="app-window__live-ping" />
-            <span className="app-window__live-dot" />
-            <b>LIVE</b>
-          </div>
+        <div className={styles.bar}>
+          Блок фракционирования
+          <button type="button" aria-label="Закрыть схему" onClick={() => viewer.current?.close()}>
+            ×
+          </button>
         </div>
-
-        <div className="app-window__media">
-          <Image
-            src="/images/mars-schematic.webp"
-            alt="Интерфейс СМ МАРС со схемой моделируемой системы"
-            width={1500}
-            height={806}
-            priority
-          />
+        <div className={`${styles.scroll} app-window__media`}>
+          <Image src={scheme} alt="Увеличенная схема колонны фракционирования" width={4296} height={2604} />
         </div>
-
-        <HeroScope />
-      </div>
-    </div>
+      </dialog>
+    </>
   )
 }

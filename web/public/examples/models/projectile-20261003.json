@@ -1,0 +1,263 @@
+{
+  "format": "mars-scheme",
+  "version": 1,
+  "title": "Полёт тела под углом к горизонту",
+  "simulation": {
+    "duration": "5",
+    "speed": "Макс. скорость (Free run)"
+  },
+  "scenes": {
+    "object": {
+      "blocks": [],
+      "wires": [],
+      "groups": []
+    },
+    "logic": {
+      "blocks": [
+        {
+          "uid": "vx",
+          "compId": "sau_const",
+          "label": "vx = 14,142 м/с",
+          "x": 100,
+          "y": 170,
+          "attrs": [
+            {
+              "name": "value",
+              "value": "14.142135623730951",
+              "unit": "ед",
+              "type": "number"
+            }
+          ],
+          "w": 240
+        },
+        {
+          "uid": "x",
+          "compId": "sau_integrator",
+          "label": "Координата x",
+          "x": 720,
+          "y": 170,
+          "attrs": [
+            {
+              "name": "initial",
+              "value": "0",
+              "unit": "ед",
+              "type": "number"
+            },
+            {
+              "name": "dt",
+              "value": "0.001",
+              "unit": "с",
+              "type": "number"
+            }
+          ],
+          "w": 210
+        },
+        {
+          "uid": "g",
+          "compId": "sau_const",
+          "label": "ay = −9,81 м/с²",
+          "x": 100,
+          "y": 430,
+          "attrs": [
+            {
+              "name": "value",
+              "value": "-9.81",
+              "unit": "ед",
+              "type": "number"
+            }
+          ],
+          "w": 210
+        },
+        {
+          "uid": "vy",
+          "compId": "sau_integrator",
+          "label": "Скорость vy",
+          "x": 410,
+          "y": 430,
+          "attrs": [
+            {
+              "name": "initial",
+              "value": "14.142135623730951",
+              "unit": "ед",
+              "type": "number"
+            },
+            {
+              "name": "dt",
+              "value": "0.001",
+              "unit": "с",
+              "type": "number"
+            }
+          ],
+          "w": 210
+        },
+        {
+          "uid": "y",
+          "compId": "sau_integrator",
+          "label": "Координата y",
+          "x": 720,
+          "y": 430,
+          "attrs": [
+            {
+              "name": "initial",
+              "value": "0",
+              "unit": "ед",
+              "type": "number"
+            },
+            {
+              "name": "dt",
+              "value": "0.001",
+              "unit": "с",
+              "type": "number"
+            }
+          ],
+          "w": 210
+        }
+      ],
+      "wires": [
+        {
+          "from": [
+            "vx",
+            0
+          ],
+          "to": [
+            "x",
+            0
+          ]
+        },
+        {
+          "from": [
+            "g",
+            0
+          ],
+          "to": [
+            "vy",
+            0
+          ]
+        },
+        {
+          "from": [
+            "vy",
+            1
+          ],
+          "to": [
+            "y",
+            0
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "flight_x",
+          "title": "Горизонталь · равномерное движение",
+          "color": "#527da8",
+          "x": 75,
+          "y": 110,
+          "w": 890,
+          "h": 174,
+          "memberIds": [
+            "vx",
+            "x"
+          ]
+        },
+        {
+          "id": "flight_y",
+          "title": "Вертикаль · свободное падение",
+          "color": "#438578",
+          "x": 75,
+          "y": 370,
+          "w": 890,
+          "h": 174,
+          "memberIds": [
+            "g",
+            "vy",
+            "y"
+          ]
+        }
+      ]
+    },
+    "visual": {
+      "blocks": [
+        {
+          "uid": "trajectory",
+          "compId": "w_chart",
+          "label": "Траектория",
+          "x": 70,
+          "y": 70,
+          "attrs": [
+            {
+              "name": "Заголовок",
+              "value": "Полёт тела · y(x)",
+              "type": "string"
+            },
+            {
+              "name": "Настройка графика",
+              "value": "{\"x\":{\"source\":\"logic\",\"metric\":\"x\",\"label\":\"Дальность, м\"},\"ys\":[{\"source\":\"logic\",\"metric\":\"y\",\"label\":\"Высота, м\"}]}",
+              "type": "chart-config"
+            }
+          ]
+        },
+        {
+          "uid": "height",
+          "compId": "w_chart",
+          "label": "Высота",
+          "x": 70,
+          "y": 300,
+          "attrs": [
+            {
+              "name": "Заголовок",
+              "value": "Высота · y(t)",
+              "type": "string"
+            },
+            {
+              "name": "Настройка графика",
+              "value": "{\"x\":{\"source\":\"time\",\"metric\":\"\",\"label\":\"Время, с\"},\"ys\":[{\"source\":\"logic\",\"metric\":\"y\",\"label\":\"Высота, м\"}]}",
+              "type": "chart-config"
+            }
+          ]
+        },
+        {
+          "uid": "range",
+          "compId": "w_chart",
+          "label": "Дальность",
+          "x": 500,
+          "y": 300,
+          "attrs": [
+            {
+              "name": "Заголовок",
+              "value": "Дальность · x(t)",
+              "type": "string"
+            },
+            {
+              "name": "Настройка графика",
+              "value": "{\"x\":{\"source\":\"time\",\"metric\":\"\",\"label\":\"Время, с\"},\"ys\":[{\"source\":\"logic\",\"metric\":\"x\",\"label\":\"Дальность, м\"}]}",
+              "type": "chart-config"
+            }
+          ]
+        }
+      ],
+      "wires": [],
+      "groups": []
+    }
+  },
+  "vlayout": {
+    "visual:trajectory": {
+      "x": 20,
+      "y": 20,
+      "w": 850,
+      "h": 470
+    },
+    "visual:height": {
+      "x": 20,
+      "y": 520,
+      "w": 420,
+      "h": 330
+    },
+    "visual:range": {
+      "x": 460,
+      "y": 520,
+      "w": 420,
+      "h": 330
+    }
+  },
+  "description": "Без сопротивления воздуха. v₀ = 20 м/с, угол 45°, g = 9,81 м/с². Начало в (0, 0); возвращение на высоту старта через 2,883 с при дальности 40,775 м, максимальная высота 10,194 м. Расчёт длится 5 с: после 2,883 с показано математическое продолжение траектории без столкновения с землёй. Начальные скорости меняются в источнике vx и интеграторе vy."
+}

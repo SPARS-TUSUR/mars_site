@@ -9,16 +9,21 @@ import { MobileMenu, type NavigationItem } from './MobileMenu'
 export type HeaderSettings = { navigation?: NavigationItem[] | null }
 
 const fallbackNavigation: NavigationItem[] = [
-  { label: 'Возможности', href: '/capabilities' },
+  { label: 'Возможности', href: '/capabilities/' },
+  { label: 'Примеры', href: '/examples' },
   { label: 'Проекты', href: '/projects' },
   { label: 'Материалы', href: '/materials' },
-  { label: 'Справка', href: '/help' },
-  { label: 'Контакты', href: '/contacts' },
+  { label: 'Справка', href: '/help/' },
+  { label: 'Контакты', href: '/contacts/' },
 ]
 
 export function SiteHeader({ settings }: { settings?: HeaderSettings }) {
   const [open, setOpen] = useState(false)
-  const items = settings?.navigation?.length ? settings.navigation : fallbackNavigation
+  const items = [...(settings?.navigation?.length ? settings.navigation : fallbackNavigation)].map((item) => ({ ...item, href: item.href.replace(/^\/(capabilities|contacts|download|privacy|help)(?=$|[?#])/, '/$1/') }))
+  if (!items.some((item) => item.href.replace(/\/$/, '') === '/examples')) {
+    const capabilitiesIndex = items.findIndex((item) => item.href.replace(/\/$/, '') === '/capabilities')
+    items.splice(capabilitiesIndex + 1, 0, { label: 'Примеры', href: '/examples' })
+  }
 
   return (
     <>
@@ -29,7 +34,7 @@ export function SiteHeader({ settings }: { settings?: HeaderSettings }) {
             {items.map((item, index) => <Link href={item.href} key={`${item.href}-${index}`}>{item.label}</Link>)}
           </nav>
           <div className="site-header__actions">
-            <Link className="button button--small button--outline desktop-download" href="/download">Скачать</Link>
+            <Link className="button button--small button--outline desktop-download" href="/download/">Скачать</Link>
             <button className="menu-button" type="button" aria-label="Открыть меню" onClick={() => setOpen(true)}>
               <span /><span />
             </button>

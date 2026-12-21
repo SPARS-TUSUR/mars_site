@@ -13,4 +13,7 @@ export type ContentItemData = {
   variant?: 'standard' | 'wide' | 'featured' | null
   category?: string | null
   publishedAt?: string | null
+  exampleSections?: { title: string; text: string }[] | null
+  exampleFormula?: string | null
+  exampleScreenshots?: { image?: { url?: string | null } | number | string | null; src?: string | null; caption?: string | null }[] | null
 }

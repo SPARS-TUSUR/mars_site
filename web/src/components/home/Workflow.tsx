@@ -34,7 +34,7 @@ export function Workflow() {
         <div className="workflow__left">
           <Reveal className="section-heading section-heading--compact">
             <p className="eyebrow">Рабочий процесс</p>
-            <h2>Меньше рутины. Больше инженерной работы.</h2>
+            <h2>От схемы до первого расчёта</h2>
           </Reveal>
 
           <div className="workflow__steps" role="tablist" aria-label="Этапы работы">
@@ -78,12 +78,12 @@ export function Workflow() {
               <p>
                 {activeStep === 0 && 'Редактор схемы · Метод компонентных цепей'}
                 {activeStep === 1 && 'Параметры расчёта · Солвер Stiff ODE'}
-                {activeStep === 2 && 'Осциллограф МАРС · Анализ переходного процесса'}
+                {activeStep === 2 && 'Осциллограф ORPHYS · Анализ переходного процесса'}
               </p>
               <b>0{activeStep + 1} / 03</b>
             </div>
 
-            <div className="workflow__stage-body">
+            <div key={activeStep} className="workflow__stage-body">
               {activeStep === 0 && (
                 <div className="workflow-preview workflow-preview--build">
                   <svg viewBox="0 0 540 250" className="workflow-preview__svg" preserveAspectRatio="xMidYMid meet">

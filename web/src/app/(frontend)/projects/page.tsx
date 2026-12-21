@@ -5,5 +5,5 @@ import { getPublishedContent } from '@/lib/content'
 export const dynamic = 'force-dynamic'
 export default async function ProjectsPage() {
   const items = await getPublishedContent('project')
-  return <ContentListing eyebrow="Практика" title="Проекты" description="Инженерные модели и исследования, выполненные в среде СМ МАРС." items={items as ContentItemData[]} />
+  return <ContentListing eyebrow="Практика" title="Проекты" description="Инженерные модели и исследования, выполненные в среде ORPHYS." items={items as ContentItemData[]} />
 }

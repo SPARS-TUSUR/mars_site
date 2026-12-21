@@ -4,8 +4,9 @@ import { getPublishedContent } from '@/lib/content'
 
 export const dynamic = 'force-dynamic'
 
-export default async function MaterialsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
-  const { category } = await searchParams
-  const items = await getPublishedContent(['publication', 'video'], category)
-  return <ContentListing eyebrow="База знаний" title="Материалы" description="Публикации, документы и видео о работе с СМ МАРС." items={items as ContentItemData[]} showFilters />
+export default async function MaterialsPage({ searchParams }: { searchParams: Promise<{ category?: string; kind?: string }> }) {
+  const { category, kind } = await searchParams
+  const kinds = kind === 'news' ? ['news'] : kind === 'articles' ? ['publication', 'video'] : ['publication', 'video', 'news']
+  const items = await getPublishedContent(kinds as ContentItemData['kind'][], category)
+  return <ContentListing eyebrow="База знаний" title="Материалы" description="Новости, публикации, документы и видео о работе с ORPHYS." items={items as ContentItemData[]} showFilters materialKind={kind || ''} />
 }

@@ -1,3 +1,4 @@
+import { ProjectContact } from './ProjectContact'
 import Link from 'next/link'
 import { Reveal } from '@/components/ui/Reveal'
 
@@ -17,10 +18,16 @@ export function ResourceHighlights() {
             <Reveal delay={index * .08} key={title}><Link href={href} className="resource-card"><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p><b>Перейти →</b></Link></Reveal>
           ))}
         </div>
-        <Reveal className="home-cta">
-          <div><p className="eyebrow">Начните сейчас</p><h2>Соберите первую модель в СМ МАРС</h2></div>
-          <Link className="button button--primary" href="/download">Получить дистрибутив <span aria-hidden="true">↗</span></Link>
-        </Reveal>
+        <section id="mars-custom-solution" aria-labelledby="project-title">
+          <Reveal className="home-cta">
+            <div>
+              <p className="eyebrow">Сотрудничество</p>
+              <h2 id="project-title">Что вы хотите проверить на модели?</h2>
+              <p>Расскажите об установке и задаче. Вместе определим, какие данные нужны для расчёта и как проверить результат.</p>
+            </div>
+            <ProjectContact />
+          </Reveal>
+        </section>
       </div>
     </section>
   )

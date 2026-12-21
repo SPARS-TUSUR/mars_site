@@ -17,5 +17,5 @@ export function ConsentBanner() {
   }, [])
   if (!open) return null
   const choose = (value: 'accepted' | 'rejected') => { writeAnalyticsConsent(value); setOpen(false) }
-  return <aside className="consent-banner" aria-label="Настройки аналитики"><div><strong>Аналитика сайта</strong><p>Метрика помогает понять, какие материалы полезны. Она включится только с вашего согласия. Подробнее в <Link href="/privacy">политике конфиденциальности</Link>.</p></div><div className="consent-banner__actions"><button onClick={() => choose('rejected')}>Только необходимые</button><button className="button button--primary" onClick={() => choose('accepted')}>Разрешить аналитику</button></div></aside>
+  return <aside className="consent-banner" aria-label="Настройки аналитики"><div><strong>Аналитика сайта</strong><p>Метрика помогает понять, какие материалы полезны. Она включится только с вашего согласия. Подробнее в <Link href="/privacy/">политике конфиденциальности</Link>.</p></div><div className="consent-banner__actions"><button onClick={() => choose('rejected')}>Только необходимые</button><button className="button button--primary" onClick={() => choose('accepted')}>Разрешить аналитику</button></div></aside>
 }

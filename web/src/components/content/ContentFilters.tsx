@@ -11,7 +11,10 @@ export function ContentFilters({ categories }: { categories: string[] }) {
     <div className="content-filters" aria-label="Фильтр материалов">
       {['', ...categories].map((category) => <button className={active === category ? 'is-active' : ''} key={category || 'all'} onClick={() => {
         trackGoal('content_filter')
-        router.push(category ? `?category=${encodeURIComponent(category)}` : '?')
+        const next = new URLSearchParams(params.toString())
+        if (category) next.set('category', category)
+        else next.delete('category')
+        router.push(`?${next.toString()}`)
       }}>{category || 'Все'}</button>)}
     </div>
   )

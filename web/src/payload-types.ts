@@ -217,6 +217,31 @@ export interface ContentItem {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Добавьте разделы: задача, состав схемы, порядок расчёта и результат.
+   */
+  exampleSections?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  exampleFormula?: string | null;
+  /**
+   * Загрузите изображения, подпишите их и перетащите строки для изменения порядка.
+   */
+  exampleScreenshots?:
+    | {
+        image?: (number | null) | Media;
+        /**
+         * Заполнен у встроенных примеров. Загрузка нового изображения заменяет его.
+         */
+        src?: string | null;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   cover?: (number | null) | Media;
   attachment?: (number | null) | Media;
   videoUrl?: string | null;
@@ -441,6 +466,22 @@ export interface ContentItemsSelect<T extends boolean = true> {
   kind?: T;
   summary?: T;
   body?: T;
+  exampleSections?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  exampleFormula?: T;
+  exampleScreenshots?:
+    | T
+    | {
+        image?: T;
+        src?: T;
+        caption?: T;
+        id?: T;
+      };
   cover?: T;
   attachment?: T;
   videoUrl?: T;

@@ -8,8 +8,10 @@ import { ConsentBanner } from '@/components/analytics/ConsentBanner'
 import { YandexMetrica } from '@/components/analytics/YandexMetrica'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'),
-  title: { default: 'СМ МАРС — среда моделирования', template: '%s — СМ МАРС' },
+  verification: { google: ["fcMa-waema0bRZSrbG_luwCtE17nb9_Dpi_58a9LHJ4", "i5PS67URXa1V_JPTVwIYKW9m4RcZ5osWK4ja0fQxEnY"] },
+  icons: { icon: [{ url: '/favicon.png?v=orphys-20261019', type: 'image/png', sizes: '120x120' }] },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'https://orphys.ru'),
+  title: { default: 'ORPHYS — среда моделирования', template: '%s — ORPHYS' },
   description: 'Среда многоуровневого моделирования технических систем, алгоритмов управления и HIL-сценариев.',
 }
 

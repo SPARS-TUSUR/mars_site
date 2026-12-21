@@ -28,8 +28,8 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
-      titleSuffix: ' — СМ МАРС',
-      description: 'Управление сайтом среды моделирования СМ МАРС',
+      titleSuffix: ' — ORPHYS',
+      description: 'Управление сайтом среды моделирования ORPHYS',
     },
   },
   collections: [Users, Media, ContentItems, Releases, DownloadRequests],
