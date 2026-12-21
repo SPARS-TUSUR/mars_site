@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { Logo } from '../brand/Logo'
 import { MobileMenu, type NavigationItem } from './MobileMenu'
@@ -19,6 +19,10 @@ const fallbackNavigation: NavigationItem[] = [
 
 export function SiteHeader({ settings }: { settings?: HeaderSettings }) {
   const [open, setOpen] = useState(false)
+  useEffect(() => {
+    document.documentElement.dataset.orphysReady = 'true'
+    window.dispatchEvent(new Event('orphys:ready'))
+  }, [])
   const items = [...(settings?.navigation?.length ? settings.navigation : fallbackNavigation)].map((item) => ({ ...item, href: item.href.replace(/^\/(capabilities|contacts|download|privacy|help)(?=$|[?#])/, '/$1/') }))
   if (!items.some((item) => item.href.replace(/\/$/, '') === '/examples')) {
     const capabilitiesIndex = items.findIndex((item) => item.href.replace(/\/$/, '') === '/capabilities')

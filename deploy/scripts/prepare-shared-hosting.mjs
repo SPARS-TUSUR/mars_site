@@ -18,17 +18,18 @@ const staticPages = ['index', 'capabilities', 'contacts', 'download', 'privacy']
 function directImages(html) {
   return html.replace(/\/_next\/image\?url=([^&"]+)(?:&amp;|&)w=\d+(?:&amp;|&)q=\d+/g, (_, encoded) => decodeURIComponent(encoded))
 }
-function withSupport(html) {
-  return html.replace('</body>', '<script defer src="/scripts/static-navigation.js?v=orphys-20261019"></script><script defer src="/scripts/support-widget.js?v=orphys-20261019"></script></body>')
+function withSupport(html, hydrated = false) {
+  if (hydrated) return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=1222a"><script defer src="/scripts/studio.js?v=1222a"></script><meta data-ox-script="/scripts/support-widget.js?v=orphys-20261019"></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=orphys-20261019"></script></body>')
+  return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=1222a"><script defer src="/scripts/studio.js?v=1222a"></script></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=orphys-20261019"></script><script defer src="/scripts/support-widget.js?v=orphys-20261019"></script></body>')
 }
 for (const page of staticPages) {
   const source = path.join(web, '.next', 'server', 'app', `${page}.html`)
   const destination = page === 'index' ? path.join(publicRoot, 'index.html') : path.join(publicRoot, page, 'index.html')
   await mkdir(path.dirname(destination), { recursive: true })
-  let html = withSupport(directImages(await readFile(source, 'utf8')))
+  let html = withSupport(directImages(await readFile(source, 'utf8')), true)
   if (page === 'download') {
     html = html.replace('</head>', '<link rel="stylesheet" href="/styles/download-platforms-v3.css?v=20261211-3"></head>')
-    html = html.replace('</body>', '<script defer src="/scripts/download-platforms-v2.js?v=20261211-2"></script></body>')
+    html = html.replace('</head>', '<meta data-ox-script="/scripts/download-platforms-v2.js?v=20261211-2"></head>')
   }
   await writeFile(destination, withSeo(html, page === 'index' ? '/' : '/' + page + '/'), 'utf8')
 }
@@ -41,6 +42,8 @@ await cp(path.join(web, 'public', 'fonts'), path.join(publicRoot, 'fonts'), { re
 await cp(path.join(web, 'public', 'help'), path.join(publicRoot, 'help'), { recursive: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'public_html'), publicRoot, { recursive: true, force: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'app'), appRoot, { recursive: true })
+const supportPage = path.join(publicRoot, 'support', 'index.php')
+await writeFile(supportPage, (await readFile(supportPage, 'utf8')).replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=1222a"><script defer src="/scripts/studio.js?v=1222a"></script></head>'), 'utf8')
 const helpPage = path.join(publicRoot, 'help', 'mars-user-guide.html')
 await writeFile(helpPage, withSeo(withSupport(await readFile(helpPage, 'utf8')), '/help/'), 'utf8')
 await cp(path.join(web, 'seed-data', 'content.json'), path.join(appRoot, 'content.json'))

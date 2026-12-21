@@ -4,7 +4,7 @@ require dirname(__DIR__, 3) . '/mars_app/bootstrap.php';
 
 $slug = trim((string) ($_GET['slug'] ?? ''));
 $section = (string) ($_GET['section'] ?? 'materials');
-$materialKind = in_array($_GET['kind'] ?? '', ['news','articles'], true) ? $_GET['kind'] : '';
+$materialKind = in_array($_GET['kind'] ?? '', ['news','articles','reading'], true) ? $_GET['kind'] : '';
 $map = ['materials'=>['publication','video','news'],'projects'=>['project'],'news'=>['news'],'help'=>['help'],'examples'=>['example']];
 $titles = ['materials'=>'Материалы','projects'=>'Проекты','news'=>'Новости','help'=>'Справка','examples'=>'Пошаговые примеры'];
 $item = null; $items = []; $gallery = [];
@@ -20,7 +20,7 @@ if ($slug !== '') {
     }
 } else {
     $kinds = $map[$section] ?? $map['materials'];
-    if ($section === 'materials' && $materialKind !== '') $kinds = $materialKind === 'news' ? ['news'] : ['publication','video'];
+    if ($section === 'materials' && $materialKind !== '') $kinds = $materialKind === 'news' ? ['news'] : ($materialKind === 'reading' ? ['publication'] : ['video']);
     $marks = implode(',', array_fill(0, count($kinds), '?'));
     $statement = db()->prepare("SELECT * FROM content WHERE published=1 AND kind IN ($marks) ORDER BY created_at DESC");
     $statement->execute($kinds);
@@ -73,7 +73,7 @@ function render_body(string $body, bool $example = false): void {
         else echo '<p>' . nl2br(h($block)) . '</p>';
     }
 }
-?><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=h($seoTitle)?></title><?php if($slug===''||$item): $seoExtra=['@type'=>'BreadcrumbList','itemListElement'=>[['@type'=>'ListItem','position'=>1,'name'=>'ORPHYS','item'=>'https://orphys.ru/'],['@type'=>'ListItem','position'=>2,'name'=>$item?$item['title']:($titles[$section]??'Материалы'),'item'=>'https://orphys.ru'.$seoPath]]];mars_seo_head($seoTitle,$seoDescription,$seoPath,$seoExtra);endif?><?php if($css):?><link rel="stylesheet" href="/_next/static/chunks/<?=h(basename($css))?>"><?php endif?><link rel="stylesheet" href="/styles/examples-detail.css?v=20260929-2"><link rel="stylesheet" href="/help/vendor/katex-0.16.11/katex.min.css"><script defer src="/help/vendor/katex-0.16.11/katex.min.js"></script><script defer src="/scripts/content-math.js?v=20260929-3"></script><link rel="stylesheet" href="/styles/content-blocks.css?v=20260929-1"><link rel="stylesheet" href="/styles/release-covers-v1.css"><link rel="icon" href="/favicon.ico?v=orphys-20261019" sizes="16x16 32x32 48x48 64x64 128x128 256x256" type="image/x-icon"><link rel="icon" href="/favicon.png?v=orphys-20261019" sizes="120x120" type="image/png"><link rel="stylesheet" href="/styles/orphys-brand-v1.css"></head><body class="orphys-content-page">
+?><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=h($seoTitle)?></title><?php if($slug===''||$item): $seoExtra=['@type'=>'BreadcrumbList','itemListElement'=>[['@type'=>'ListItem','position'=>1,'name'=>'ORPHYS','item'=>'https://orphys.ru/'],['@type'=>'ListItem','position'=>2,'name'=>$item?$item['title']:($titles[$section]??'Материалы'),'item'=>'https://orphys.ru'.$seoPath]]];mars_seo_head($seoTitle,$seoDescription,$seoPath,$seoExtra);endif?><?php if($css):?><link rel="stylesheet" href="/_next/static/chunks/<?=h(basename($css))?>"><?php endif?><link rel="stylesheet" href="/styles/examples-detail.css?v=20260929-2"><link rel="stylesheet" href="/help/vendor/katex-0.16.11/katex.min.css"><script defer src="/help/vendor/katex-0.16.11/katex.min.js"></script><script defer src="/scripts/content-math.js?v=20260929-3"></script><link rel="stylesheet" href="/styles/content-blocks.css?v=20260929-1"><link rel="stylesheet" href="/styles/release-covers-v1.css"><link rel="icon" href="/favicon.ico?v=orphys-20261019" sizes="16x16 32x32 48x48 64x64 128x128 256x256" type="image/x-icon"><link rel="icon" href="/favicon.png?v=orphys-20261019" sizes="120x120" type="image/png"><link rel="stylesheet" href="/styles/orphys-brand-v1.css"><link rel="stylesheet" href="/styles/studio.css?v=1222a"><script defer src="/scripts/studio.js?v=1222a"></script></head><body class="orphys-content-page">
 <header class="site-header"><div class="shell site-header__inner"><a class="brand" href="/"><img class="brand__logo" src="/images/branding/orphys-silver-v1.svg" width="566" height="116" alt="ORPHYS — Среда инженерного моделирования"></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="/capabilities/">Возможности</a><a href="/examples">Примеры</a><a href="/projects">Проекты</a><a href="/materials">Материалы</a><a href="/help/">Справка</a><a href="/contacts/">Контакты</a></nav><a class="button button--small button--outline" href="/download/">Скачать</a></div></header>
 <?php if($item): $embed=video_embed_url((string)$item['video_url']);?>
 <main class="page detail-page"><article class="shell detail-page__article"<?php if($item['kind']==='example'):?> data-example="true"<?php endif?>><a class="detail-page__back" href="<?=$item['kind']==='example'?'/examples':'/materials'?>">← <?=$item['kind']==='example'?'Все примеры':'Все материалы'?></a><header><p class="eyebrow"><?=h((string)$item['category'])?></p><h1><?=h((string)$item['title'])?></h1><p><?=h((string)$item['summary'])?></p></header>
@@ -94,9 +94,9 @@ function render_body(string $body, bool $example = false): void {
 </article></main>
 <?php elseif($slug!==''):?><main class="page content-page"><div class="shell"><h1>Страница не найдена</h1><p>Материал не существует или больше не опубликован.</p><a href="/materials">Все материалы</a></div></main><?php else:?>
 <main class="page content-page"><div class="shell"><header class="content-page__header"><p class="eyebrow">ORPHYS</p><h1><?=h($titles[$section]??'Материалы')?></h1><p><?=h($seoDescription)?></p></header>
-<?php if($section==='materials'):?><nav class="content-filters" aria-label="Категории материалов"><?php foreach([''=>'Все материалы','news'=>'Новости','articles'=>'Статьи и видео'] as $key=>$label):?><a class="button" href="/materials<?=$key!==''?'?kind='.$key:''?>" <?=$materialKind===$key?'aria-current="page"':''?> style="<?=$materialKind===$key?'border-color:#22d3ee;color:#22d3ee;':''?>"><?=h($label)?></a><?php endforeach?></nav><?php endif?>
+<?php if($section==='materials'):?><nav class="content-filters" aria-label="Категории материалов"><?php foreach([''=>'Все материалы','news'=>'Новости','reading'=>'Статьи','articles'=>'Видео'] as $key=>$label):?><a class="button" href="/materials<?=$key!==''?'?kind='.$key:''?>" <?=$materialKind===$key?'aria-current="page"':''?> style="<?=$materialKind===$key?'border-color:#22d3ee;color:#22d3ee;':''?>"><?=h($label)?></a><?php endforeach?></nav><?php endif?>
 <?php
-$videos = $section === 'materials' && $materialKind !== 'news' && empty($_GET['category']);
+$videos = $section === 'materials' && !in_array($materialKind, ['news','reading'], true) && empty($_GET['category']);
 $studies = [];
 if ($videos || $section === 'examples') {
     $manifest = __DIR__ . ($videos ? '/gas/demos.json' : '/gas/studies.json');
@@ -128,8 +128,28 @@ if ($studies): ?>
 <?php endforeach ?>
 </section>
 <?php endif ?>
-<?php if (!$items && !$studies): ?><div class="content-empty"><h2>Материалы готовятся</h2></div><?php elseif ($items): ?><div class="content-grid"><?php foreach($items as $row): $preview=$projectPreviews[(string)$row['slug']]??null;?><article class="content-card" data-variant="<?=h((string)$row['variant'])?>"<?php if($preview):?> data-preview="<?=h($preview['mode'])?>"<?php endif?>><a href="/materials/<?=rawurlencode((string)$row['slug'])?>" class="content-card__cover" tabindex="-1" aria-hidden="true"><?php if((string)$row['cover_filename']==='' && $preview): render_project_preview($preview,(string)$row['slug']); elseif((string)$row['cover_filename']!==''):?><img src="/media/<?=rawurlencode((string)$row['cover_filename'])?>" alt="" loading="lazy"><?php elseif($row['kind']==='news' && preg_match('/^mars-release-(\d+)-(\d+)-(\d+)$/', (string)$row['slug'], $releaseParts)): render_release_news_cover(implode('.', array_slice($releaseParts,1))); else:?><span class="content-card__fallback"><i></i>ORPHYS</span><?php endif?></a><div class="content-card__body"><div class="content-card__meta"><span><?=h((string)($row['category']?:$row['kind']))?></span></div><h2><a href="/materials/<?=rawurlencode((string)$row['slug'])?>"><?=h((string)$row['title'])?></a></h2><p><?=h((string)$row['summary'])?></p><a class="content-card__link" href="/materials/<?=rawurlencode((string)$row['slug'])?>">Открыть →</a></div></article><?php endforeach?></div><?php endif?></div></main>
+<?php $notes = $section === 'materials' && in_array($materialKind, ['', 'reading'], true) && empty($_GET['category']); ?>
+<?php if ($notes): ?>
+<section class="ox-notes" aria-label="Инженерные разборы">
+<p class="eyebrow">Инженерные разборы</p>
+<details><summary>Как оценить отклонение температуры после поворота жалюзи</summary>
+<p>На графике АВО видны два участка. Сначала аппарат выходит на рабочий режим. Затем угол открытия жалюзи меняется с 90° до 20°. Если взять максимум за всю запись, в оценку попадёт начальное охлаждение.</p>
+<p>Отсчитайте пик от момента поворота. При уставке 40 °C температура достигает примерно 46,5 °C. Отклонение составляет 6,5 °C. Затем сравните время возврата к уставке и изменение команды вентилятора. Эти две кривые показывают, как регулятор компенсирует возмущение.</p>
+<a href="/materials/projectile-motion">Разобрать контур АВО →</a></details>
+<details><summary>Что проверять при сравнении расчётов сепаратора</summary>
+<p>В примере охлаждения на вход подаётся 460,45 кмоль/ч. На выходе ORPHYS показывает 367,60 кмоль/ч газа и 92,85 кмоль/ч конденсата. Их сумма совпадает с расходом на входе.</p>
+<p>У Aspen HYSYS сумма та же, но разделение другое. Расход газа выше на 0,22 кмоль/ч, а конденсата ниже на столько же. Поэтому после проверки баланса стоит отдельно сопоставить расходы фаз и отвод тепла при одинаковых исходных условиях.</p>
+<a href="/examples#cold">Посмотреть таблицу сравнения →</a></details>
+</section>
+<?php endif ?>
+<?php if (!$items && !$studies && !$notes): ?><div class="content-empty"><h2>Материалы готовятся</h2></div><?php elseif ($items): ?><div class="content-grid"><?php foreach($items as $row): $preview=$projectPreviews[(string)$row['slug']]??null;?><article class="content-card" data-variant="<?=h((string)$row['variant'])?>"<?php if($preview):?> data-preview="<?=h($preview['mode'])?>"<?php endif?>><a href="/materials/<?=rawurlencode((string)$row['slug'])?>" class="content-card__cover" tabindex="-1" aria-hidden="true"><?php if((string)$row['cover_filename']==='' && $preview): render_project_preview($preview,(string)$row['slug']); elseif((string)$row['cover_filename']!==''):?><img src="/media/<?=rawurlencode((string)$row['cover_filename'])?>" alt="" loading="lazy"><?php elseif($row['kind']==='news' && preg_match('/^mars-release-(\d+)-(\d+)-(\d+)$/', (string)$row['slug'], $releaseParts)): render_release_news_cover(implode('.', array_slice($releaseParts,1))); else:?><span class="content-card__fallback"><i></i>ORPHYS</span><?php endif?></a><div class="content-card__body"><div class="content-card__meta"><span><?=h((string)($row['category']?:$row['kind']))?></span></div><h2><a href="/materials/<?=rawurlencode((string)$row['slug'])?>"><?=h((string)$row['title'])?></a></h2><p><?=h((string)$row['summary'])?></p><a class="content-card__link" href="/materials/<?=rawurlencode((string)$row['slug'])?>">Открыть →</a></div></article><?php endforeach?></div><?php endif?></div></main>
 <?php endif?>
+<footer class="shell ox-footer">
+<div><a href="/"><img src="/images/branding/orphys-silver-v1.svg" alt="ORPHYS"></a>Инженерное моделирование</div>
+<div><a href="/capabilities/">Возможности</a><a href="/projects">Проекты</a><a href="/download/">Скачать</a></div>
+<div><a href="/examples">Примеры</a><a href="/materials">Материалы</a><a href="/help/">Справка</a></div>
+<div><a href="/contacts/">Контакты</a><a href="mailto:support@orphys.ru">support@orphys.ru</a><a href="/privacy/">Политика конфиденциальности</a></div>
+</footer>
 <?php if($metrica!==''):?><script>
 (()=>{const id=<?=json_encode((int)$metrica)?>,key='mars.analytics-consent.v1',params=new URLSearchParams(location.search),consent=localStorage.getItem(key),statusCheck=params.get('_ym_status-check');function load(){if(window.ym)return;window.ym=function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=Date.now();const s=document.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(s);ym(id,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true})}if(consent==='accepted'||params.get('_ym_debug')==='1'||params.get('_ym_debug')==='2'||/^\d+$/.test(statusCheck||''))load();window.addEventListener('mars:consent-change',load)})();
 </script><?php endif?>
