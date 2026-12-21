@@ -1,0 +1,8 @@
+.orphys-content-page .brand__logo { display: block; width: 178px; height: auto; }
+/* The dynamic PHP header includes account access alongside the ORPHYS wordmark. */
+@media (max-width: 720px) {
+  .orphys-content-page .site-header__inner { gap: 10px; }
+  .orphys-content-page .brand { min-width: 0; }
+  .orphys-content-page .brand__logo { width: clamp(112px, 35vw, 160px); }
+  .orphys-content-page .site-header__inner > .button { padding-inline: 12px; }
+}

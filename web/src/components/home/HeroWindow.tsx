@@ -1,15 +1,20 @@
 'use client'
 
 import Image from 'next/image'
-import { useRef, type PointerEvent } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
 
+import { Fractionation } from './Fractionation'
 import styles from './HeroWindow.module.css'
-
-const scheme = '/images/examples/fractionation-aero-v2.webp'
-const description = 'Интерфейс ORPHYS с колонной фракционирования и обвязкой'
 
 export function HeroWindow() {
   const viewer = useRef<HTMLDialogElement>(null)
+
+  const [active, select] = useState(0)
+  const [expanded, setExpanded] = useState(false)
+  function expand() {
+    setExpanded(true)
+    viewer.current?.showModal()
+  }
 
   function reflect(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -43,7 +48,7 @@ export function HeroWindow() {
               unoptimized
             />
             <span>Блок фракционирования</span>
-            <button type="button" aria-label="Увеличить схему" onClick={() => viewer.current?.showModal()}>
+            <button type="button" aria-label="Увеличить схему" onClick={expand}>
               <svg
                 width="18"
                 height="18"
@@ -57,49 +62,12 @@ export function HeroWindow() {
               </svg>
             </button>
           </div>
-          <Image
-            className={styles.scheme}
-            src={scheme}
-            alt={description}
-            width={4296}
-            height={2604}
-            priority
-            onClick={() => viewer.current?.showModal()}
-          />
-          <figcaption className={styles.comparison}>
-            <div className={styles.heading}>
-              <strong>Температура потоков, °C</strong>
-              <span>Номинальный режим</span>
-            </div>
-            <table aria-label="Сравнение температур с проектными данными при нагрузке 100 %, время 5 с">
-              <thead>
-                <tr>
-                  <th scope="col">Поток</th>
-                  <th scope="col">Проект</th>
-                  <th scope="col">ORPHYS</th>
-                  <th scope="col">Δ, °C</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Верх колонны</th>
-                  <td>46,83</td>
-                  <td>46,853</td>
-                  <td>+0,023</td>
-                </tr>
-                <tr>
-                  <th scope="row">Куб колонны</th>
-                  <td>101,78</td>
-                  <td>102,245</td>
-                  <td>+0,465</td>
-                </tr>
-              </tbody>
-            </table>
-          </figcaption>
+          <Fractionation active={active} select={select} expand={expand} />
         </figure>
       </div>
       <dialog
         ref={viewer}
+        onClose={() => setExpanded(false)}
         aria-label="Блок фракционирования"
         className={styles.viewer}
         onClick={(event) => {
@@ -112,9 +80,7 @@ export function HeroWindow() {
             ×
           </button>
         </div>
-        <div className={`${styles.scroll} app-window__media`}>
-          <Image src={scheme} alt="Увеличенная схема колонны фракционирования" width={4296} height={2604} />
-        </div>
+        {expanded && <Fractionation active={active} select={select} />}
       </dialog>
     </>
   )

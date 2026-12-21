@@ -185,3 +185,72 @@
 .visual[data-kind='realtime'] svg {
   mask-image: radial-gradient(ellipse closest-side, #000 68%, transparent 100%);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .visual[data-kind='chart']:hover svg {
+    animation: sweep 1.25s ease both;
+  }
+  .visual:hover .links {
+    animation: sweep 0.9s ease both;
+  }
+  @supports (animation-timeline: view()) {
+    .visual[data-kind='chart'] svg,
+    .visual .links,
+    .visual .flow,
+    .visual .upper,
+    .visual .lower,
+    .visual .cursor {
+      animation: sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .visual .upper {
+      animation-name: spreadUp;
+    }
+    .visual .lower {
+      animation-name: spreadDown;
+    }
+    .visual .flow {
+      animation-name: signal;
+    }
+    .visual .cursor {
+      animation-name: blinkIn;
+    }
+    .visual:hover .upper,
+    .visual:hover .lower {
+      animation: none;
+    }
+  }
+}
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes spreadUp {
+  from {
+    transform: translateY(25px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes spreadDown {
+  from {
+    transform: translateY(-25px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes blinkIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

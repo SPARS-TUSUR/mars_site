@@ -1,0 +1,203 @@
+.canvas {
+  position: relative;
+}
+.canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.preview img {
+  cursor: zoom-in;
+}
+.scroll {
+  overflow: auto;
+  min-height: min(32svh, 240px);
+  overscroll-behavior: contain;
+}
+.scroll .canvas {
+  min-width: 960px;
+}
+.target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid #61dafa73;
+  background: #36bbee09;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0 0 12px #00c8ff13;
+}
+.target:hover,
+.target:focus-visible,
+.target[aria-pressed='true'] {
+  border-color: #64e4ff;
+  box-shadow:
+    0 0 14px #00cbff55,
+    inset 0 0 12px #00bfff33;
+  background: #38cfff0d;
+}
+.target:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.controls {
+  container-type: inline-size;
+  padding: 12px clamp(12px, 1.55vw, 24px) 16px;
+  background: linear-gradient(110deg, #102634, #0b1c28);
+  border-top: 1px solid #25465b;
+  font-size: 0.88rem;
+  color: #deeffa;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.header span,
+.results thead {
+  color: #b2cad9;
+  font-size: 0.78rem;
+}
+.header select {
+  color: #91ecff;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 1px solid #35617a;
+  padding: 6px 8px;
+  font-size: 0.94rem;
+  font-weight: 650;
+  background: #0e293a;
+}
+.results p {
+  color: #bbd1dd;
+  margin: 9px 0;
+  line-height: 1.45;
+  min-height: 2.9em;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+.results table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.results th,
+.results td {
+  text-align: right;
+  padding: 4px 0 4px 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.results th:first-child {
+  text-align: left;
+  padding-left: 0;
+  white-space: normal;
+}
+.results tbody tr {
+  border-top: 1px solid var(--line);
+}
+.results td:last-child {
+  color: var(--green);
+  font-weight: 700;
+}
+@container (max-width:440px) {
+  .header select {
+    font-size: 0.82rem;
+    padding-inline: 4px;
+  }
+  .results p {
+    font-size: 0.82rem;
+  }
+  .results table,
+  .results thead,
+  .header span {
+    font-size: clamp(0.69rem, 3.8cqw, 0.8rem);
+  }
+  .results th:first-child {
+    width: 37%;
+  }
+}
+@container (max-width:285px) {
+  .header span {
+    font-size: 0.65rem;
+  }
+  .header select {
+    font-size: 0.74rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .target {
+    transition:
+      background 0.22s,
+      border-color 0.22s,
+      box-shadow 0.22s;
+  }
+  .results {
+    animation: read 0.22s ease-out;
+  }
+}
+@keyframes read {
+  from {
+    opacity: 0.55;
+    transform: translateY(3px);
+  }
+}
+
+.pipes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #57e4ff;
+  stroke-width: 2.5;
+  stroke-dasharray: 11 42;
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pipes {
+    animation: moveFlow 2s linear 3;
+  }
+  .canvas:hover .pipes {
+    animation: trace 1.65s linear infinite;
+  }
+  .preview .canvas {
+    animation: focusIn 0.95s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes focusIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes moveFlow {
+  to {
+    stroke-dashoffset: -53;
+  }
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: -53;
+  }
+}
+
+/* Keep the process canvas large on short desktop screens. Full commentary stays in the viewer. */
+@media (min-width:981px) and (max-height:790px) {
+  .preview + .controls {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+    gap:14px;
+    align-items:center;
+    padding:10px 14px;
+  }
+  .preview + .controls .header { flex-direction:column; align-items:flex-start; }
+  .preview + .controls select { width:100%; padding:6px; font-size:.84rem; }
+  .preview + .controls .results p { display:none; }
+  .preview + .controls table { font-size:clamp(.75rem,2.3cqw,.87rem); line-height:1.32; }
+  .preview + .controls :is(th,td) { padding-block:3px; }
+  .preview + .controls .header span { font-size:.74rem; }
+}

@@ -1,3 +1,4 @@
+import trace from './rlcTrace.json'
 import styles from './Capabilities.module.css'
 
 function Scheme() {
@@ -5,7 +6,7 @@ function Scheme() {
     'M-6 101H30M86 101H96Q104 101 104 93V72Q104 64 112 64H122M178 64H188Q196 64 196 72V110Q196 118 204 118H214M270 118H310'
   return (
     <>
-      <path d={links} stroke="currentColor" strokeWidth="1.6" />
+      <path className={styles.links} d={links} stroke="currentColor" strokeWidth="1.6" />
       <path
         d={links}
         pathLength="100"
@@ -65,7 +66,7 @@ function Layers() {
 }
 
 function Chart() {
-  const wave = 'M26 137H48C66 137 67 36 96 36S129 105 156 105S184 69 207 69S236 87 252 87L275 85'
+  const wave = trace.path
   return (
     <>
       <path
@@ -74,12 +75,12 @@ function Chart() {
         opacity=".18"
       />
       <path d={wave + 'V149H26Z'} fill="url(#chart-area)" />
-      <path d="M26 137H48V82H275" stroke="#62f3bd" strokeDasharray="5 5" strokeWidth="1.5" />
+      <path d="M26 137H41.56V78.5H275" stroke="#62f3bd" strokeDasharray="5 5" strokeWidth="1.5" />
       <path d={wave} stroke="url(#chart-edge)" strokeWidth="2.6" className={styles.lit} />
-      <g className={styles.cursor}>
-        <path d="M96 23V149" stroke="currentColor" strokeDasharray="2 3" />
-        <circle cx="96" cy="36" r="10" stroke="currentColor" opacity=".55" />
-        <circle cx="96" cy="36" r="4" fill="white" className={styles.lit} />
+      <g transform={`translate(${trace.peak} 0)`} className={styles.cursor}>
+        <path d="M0 23V149" stroke="currentColor" strokeDasharray="2 3" />
+        <circle cx="0" cy="36" r="10" stroke="currentColor" opacity=".55" />
+        <circle cx="0" cy="36" r="4" fill="white" className={styles.lit} />
       </g>
     </>
   )
@@ -133,7 +134,12 @@ function Controller() {
   )
 }
 
-const art = { scheme: Scheme, levels: Layers, chart: Chart, realtime: Controller }
+const art = {
+  scheme: Scheme,
+  levels: Layers,
+  chart: Chart,
+  realtime: Controller,
+}
 export function CapabilityVisual({ kind }: { kind: keyof typeof art }) {
   const Drawing = art[kind]
   return (

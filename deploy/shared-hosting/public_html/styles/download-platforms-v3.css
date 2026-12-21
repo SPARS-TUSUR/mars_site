@@ -1,0 +1,115 @@
+.download-page:has(> .platform-layout) { padding: 0 0 clamp(3rem, 8vw, 6rem); }
+.platform-layout > header { position: static; }
+.download-page > .platform-layout {
+  --platform-rule: #29404b;
+  --platform-muted: #a7bbc6;
+  --platform-accent: #8dd4ec;
+  display: block;
+  width: min(100% - 2rem, 55rem);
+  margin-inline: auto;
+  padding-top: clamp(2.5rem, 7vw, 5rem);
+}
+.platform-layout > header > .eyebrow { display: none; }
+.platform-layout > header > h1 {
+  margin: 0 0 .6rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.platform-layout > header > h1 + p {
+  margin: 0;
+  color: var(--platform-muted);
+  font-size: 1rem;
+}
+.platform-layout .download-page__release {
+  display: block;
+  margin-block: 2rem 1.5rem;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--platform-rule);
+  border-radius: 0;
+  background: none;
+}
+.platform-row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--platform-rule);
+}
+.platform-layout .platform-format {
+  color: var(--platform-accent);
+  font: 600 .85rem ui-monospace, monospace;
+  letter-spacing: .015em;
+}
+.platform-info h2 { margin: 0 0 .2rem; font-size: 1.25rem; line-height: 1.3; }
+.platform-info p { margin: 0; color: var(--platform-muted); font-size: .88rem; line-height: 1.45; }
+.platform-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .6rem .9rem;
+  border: 1px solid var(--platform-rule);
+  border-radius: 6px;
+  background: transparent;
+  color: #e8f4f8;
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.platform-action--primary { background: var(--platform-accent); border-color: var(--platform-accent); color: #0c202a; }
+.platform-action:hover { border-color: var(--platform-accent); }
+.platform-action:focus-visible { outline: 2px solid #e8f4f8; outline-offset: 3px; }
+.platform-layout:not(.windows-open) > :is(.download-form, #mars-account-download),
+.platform-layout:not(.windows-open) #mars-download-account { display: none !important; }
+.platform-layout > :is(.download-form, #mars-account-download) {
+  scroll-margin-top: 6rem;
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 8px;
+  box-shadow: none;
+}
+.platform-layout #mars-download-account { margin-top: 1rem; }
+@media (max-width: 35rem) {
+  .platform-row { grid-template-columns: 2.6rem minmax(0, 1fr); gap: .55rem .85rem; }
+  .platform-action { grid-column: 2; justify-self: start; }
+}
+
+@media (max-width: 35rem) {
+  body:has(.platform-layout) .site-header__inner { gap: .5rem; }
+  body:has(.platform-layout) .site-header__actions { flex-shrink: 0; gap: .4rem; }
+  body:has(.platform-layout) .site-header__inner > a { min-width: 0; }
+  body:has(.platform-layout) .site-header__inner > a img { max-width: 100%; }
+}
+
+body:has(.platform-layout) #mars-account-entry .mars-account-mobile { display: none; }
+@media (max-width: 35rem) {
+  body:has(.platform-layout) #mars-account-entry .mars-account-desktop { display: none; }
+  body:has(.platform-layout) #mars-account-entry .mars-account-mobile { display: inline; }
+}
+
+@media (max-width: 22rem) {
+  .download-page > .platform-layout { padding-top: 1.25rem; }
+  .platform-layout > header > h1 { font-size: 1.9rem; }
+  .platform-layout .download-page__release { margin-block: 1rem; }
+  .platform-row {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: .55rem;
+    min-height: 4.5rem;
+    padding-block: .6rem;
+  }
+  .platform-layout .platform-format { display: none; }
+  .platform-action {
+    grid-column: 2;
+    max-width: 7rem;
+    padding-inline: .5rem;
+    text-align: center;
+  }
+}

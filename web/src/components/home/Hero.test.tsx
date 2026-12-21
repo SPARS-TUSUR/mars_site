@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 
 import { Hero } from './Hero'
 
-it('describes engineering simulation and links to the gated download flow', () => {
+it('describes engineering simulation and leaves the download action in the header', () => {
   const { container } = render(<Hero />)
   expect(container.querySelector('figure img[src="/images/branding/orphys-mark-v1.svg"]')).toBeInTheDocument()
   expect(container.querySelector('.app-window__dots')).toBeNull()
@@ -18,7 +18,8 @@ it('describes engineering simulation and links to the gated download flow', () =
     'href',
     'https://orphys.ru/support/?kind=project',
   )
-  expect(screen.getByRole('link', { name: /скачать/i })).toHaveAttribute('href', '/download')
+  expect(screen.queryByRole('link', { name: /скачать/i })).toBeNull()
+  expect(screen.getByRole('link', { name: /Отклонение от HYSYS/ })).toHaveAttribute('href', '#benchmark-title')
   expect(screen.getByRole('link', { name: 'Посмотреть примеры' })).toHaveAttribute('href', '/examples')
   expect(screen.getByRole('heading', { name: /Aspen HYSYS V14/ })).toBeInTheDocument()
   expect(screen.getByRole('row', { name: /Мощность насоса/ })).toHaveTextContent('259,900259,914+0,0054 %')
@@ -30,4 +31,31 @@ it('describes engineering simulation and links to the gated download flow', () =
   )
   expect(screen.getByRole('row', { name: /Верх колонны/ })).toHaveTextContent('46,8346,853+0,023')
   expect(screen.getByRole('row', { name: /Куб колонны/ })).toHaveTextContent('101,78102,245+0,465')
+})
+
+it('selects equipment directly and from the list without changing the HYSYS benchmark', () => {
+  render(<Hero />)
+  fireEvent.click(screen.getByRole('button', { name: 'Конденсатор' }))
+  expect(screen.getByRole('row', { name: /Тепловая нагрузка, МВт/ })).toHaveTextContent('21,94821,907−0,041')
+  const picker = screen.getByRole('combobox', { name: 'Аппарат на схеме' })
+  for (const [index, name, value] of [
+    ['2', 'Ёмкость орошения', '44,511'],
+    ['3', 'Охладитель', '0,90671'],
+    ['4', 'Ребойлер', '24,650'],
+    ['0', 'Колонна', '46,853'],
+  ]) {
+    fireEvent.change(picker, { target: { value: index } })
+    expect(screen.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(value)).toBeInTheDocument()
+  }
+  expect(screen.getByRole('row', { name: /Мощность насоса/ })).toHaveTextContent('+0,0054 %')
+})
+
+it('switches the three nominal differences to engineering units', () => {
+  render(<Hero />)
+  fireEvent.click(screen.getByRole('button', { name: 'В единицах величины' }))
+  for (const value of ['+0,014 кВт', '−1,094 кВт', '+0,00026 МПа'])
+    expect(screen.getByText(value)).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'В процентах' }))
+  expect(screen.getByText('−0,0761 %')).toBeTruthy()
 })

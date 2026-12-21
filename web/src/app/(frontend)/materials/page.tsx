@@ -8,5 +8,5 @@ export default async function MaterialsPage({ searchParams }: { searchParams: Pr
   const { category, kind } = await searchParams
   const kinds = kind === 'news' ? ['news'] : kind === 'articles' ? ['publication', 'video'] : ['publication', 'video', 'news']
   const items = await getPublishedContent(kinds as ContentItemData['kind'][], category)
-  return <ContentListing eyebrow="База знаний" title="Материалы" description="Новости, публикации, документы и видео о работе с ORPHYS." items={items as ContentItemData[]} showFilters materialKind={kind || ''} />
+  return <ContentListing studies={!category && kind !== 'news' ? 'videos' : undefined} eyebrow="База знаний" title="Материалы" description="Новости, публикации, документы и видео о работе с ORPHYS." items={items as ContentItemData[]} showFilters materialKind={kind || ''} />
 }

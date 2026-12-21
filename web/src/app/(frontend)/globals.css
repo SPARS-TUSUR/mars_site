@@ -314,9 +314,9 @@ img { display: block; max-width: 100%; }
 .consent-banner strong { font-size: .94rem; }.consent-banner p { max-width: 650px; margin: 7px 0 0; color: #91a9b8; font-size: .78rem; line-height: 1.55; }.consent-banner p a { color: var(--cyan); text-decoration: underline; }
 .consent-banner__actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }.consent-banner__actions > button:first-child { padding: 12px 15px; border: 0; color: #9bb1bf; background: transparent; cursor: pointer; }.consent-banner .button { min-height: 45px; padding-inline: 16px; font-size: .76rem; cursor: pointer; }
 
-.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--line); background: rgba(6, 16, 25, .88); backdrop-filter: blur(12px) saturate(125%); }
-.site-header__inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.brand__logo { display: block; width: 200px; height: auto; object-fit: contain; }
+.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--line); background: rgba(6, 16, 25, .985); backdrop-filter: blur(12px) saturate(125%); }
+.site-header__inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.brand__logo { display: block; width: 178px; height: auto; object-fit: contain; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
 .brand__mark { width: 42px; height: 42px; overflow: visible; }
 .brand__mark rect { fill: rgba(32, 214, 255, .11); stroke: rgba(32, 214, 255, .38); }
@@ -449,3 +449,79 @@ img { display: block; max-width: 100%; }
 @media (max-width: 700px) {
   .detail-page .math-formula { padding: 12px; font-size: .9rem; }
 }
+
+.site-footer__grid .footer-contacts a { color: #c3dbe8; white-space: nowrap; }
+.site-footer__grid .footer-contacts a:hover { color: var(--cyan); }
+.site-footer .footer-consent { text-align: left; }
+.site-footer__bottom { color: #90aaba; }
+@media (max-width: 640px) {
+  .site-footer .site-footer__grid .footer-contacts { grid-column: 1 / -1; }
+}
+
+#benchmark-title {scroll-margin-top:96px}
+
+/* Витрина расчётных моделей и записей ORPHYS */
+.content-page:has(.gas-studies) { padding-top:clamp(34px,4vw,62px); }
+.content-page:has(.gas-studies) .content-page__header { margin-bottom:28px; }
+.content-page:has(.gas-studies) h1 { font-size:clamp(2.15rem,4.6vw,4.25rem); letter-spacing:-.04em; line-height:1.07; margin:12px 0; }
+.gas-studies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; margin-bottom:36px; }
+.study { min-width:0; border:1px solid #244659; border-radius:20px; overflow:hidden; background:linear-gradient(125deg,#0d2533,#081620); }
+.study > video { display:block; width:100%; height:auto; background:#0b1019; border-bottom:1px solid #1d3849; }
+.study video { aspect-ratio:16/9; }
+.study-copy { padding:clamp(18px,2vw,30px); }
+.study h2 { font-size:clamp(1.38rem,2vw,1.8rem); line-height:1.22; letter-spacing:-.025em; margin:12px 0; }
+.study p:not(.eyebrow) { color:#b3c9d6; line-height:1.6; margin:0; }
+.study-copy > p:not(.eyebrow) { min-height:4.8em; }
+.study-copy > a { display:inline-block; margin-top:20px; color:#5ce5ff; font-weight:600; }
+.study summary { cursor:pointer; padding:16px 0; font-weight:600; }
+.study details { margin-top:18px; border-block:1px solid #294656; }
+.study details p { font-size:.85rem; padding:12px 0 16px; }
+.study table { width:100%; border-collapse:collapse; text-align:right; font-size:clamp(.78rem,1.1vw,.94rem); font-variant-numeric:tabular-nums; }
+.study :is(th,td) { padding:8px 0; border-bottom:1px solid #234153; font-weight:500; }
+.study th:first-child { text-align:left; }
+.study td:first-of-type { color:#64e7fa; }
+.gas-studies + .content-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.gas-studies + .content-grid .content-card { display:flex; flex-direction:column; grid-column:auto; border-radius:20px; }
+.gas-studies + .content-grid .content-card__body { flex:1; }
+.gas-studies + .content-grid .content-card__cover { aspect-ratio:2/1; min-height:0; }
+@media (max-width:780px) {
+  .gas-studies, .gas-studies + .content-grid { grid-template-columns:minmax(0,1fr); }
+  .study-copy > p:not(.eyebrow) { min-height:0; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .study { transition:border-color .28s,box-shadow .3s; animation:study-in .48s ease-out backwards; }
+  .study:nth-child(2) { animation-delay:.08s; }
+  .study:is(:hover,:focus-within) { border-color:#3a8199; box-shadow:0 12px 32px #0003; }
+  .study-copy > a { transition:color .25s ease; }
+  .study-copy > a:hover { color:white; }
+  .study details[open] table { animation:study-in .25s ease-out; }
+  @keyframes study-in { from { opacity:0; transform:translateY(8px); } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .content-grid .content-card, .content-grid .content-card__cover > img { transform:none; transition:none; }
+}
+
+.study-live { grid-column:1 / -1; }
+.study-live .study-copy > p:not(.eyebrow) { min-height:0; }
+@media (min-width:981px) {
+  .study-live { display:grid; grid-template-columns:1.55fr 1fr; align-items:center; }
+  .study-live video { border:0; }
+}
+
+.content-filters[aria-label="Категории материалов"] .button {
+  font-size:clamp(.83rem,1.4vw,1rem);
+  min-height:44px;
+  padding:9px clamp(8px,1.4vw,20px);
+  border-radius:12px;
+  border:1px solid transparent;
+  color:#b5cddb;
+}
+.content-filters[aria-label="Категории материалов"] .button[aria-current="page"] {
+  border-color:#3a8199;
+  background:#102f3d;
+  color:#7ee9ff;
+}
+.content-filters[aria-label="Категории материалов"] .button:hover { color:white; }
+.gas-studies[aria-label="Новости релизов"] { align-items:stretch; }
+.gas-studies[aria-label="Новости релизов"] .study-copy { display:flex; flex-direction:column; height:100%; }
+.gas-studies[aria-label="Новости релизов"] .study-copy > a { margin-top:auto; padding-top:20px; }

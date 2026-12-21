@@ -1,11 +1,13 @@
+'use client'
+import { useState } from 'react'
 import { ProjectContact } from './ProjectContact'
-import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { SignalGrid } from '@/components/ui/SignalGrid'
 import styles from './HeroWindow.module.css'
 import { HeroWindow } from './HeroWindow'
 
 export function Hero() {
+  const [absolute, setAbsolute] = useState(false)
   return (
     <section className={`hero ${styles.hero}`}>
       <SignalGrid />
@@ -18,17 +20,17 @@ export function Hero() {
               Испытайте систему <em>до запуска</em>
             </h1>
             <p className="hero__lead">
-              В ORPHYS можно собрать модель установки, проверить алгоритмы управления и увидеть, как система
-              поведёт себя под нагрузкой.
+              Соберите модель установки в ORPHYS и проверьте, как автоматика отреагирует на изменение нагрузки.
             </p>
             <div className="hero__actions">
               <ProjectContact />
-              <Button href="/download/" variant="outline">
-                Скачать ORPHYS
-              </Button>
+              <a className={styles.examples} href="/examples">
+                Посмотреть примеры <span aria-hidden="true">→</span>
+              </a>
             </div>
-            <a className={styles.examples} href="/examples">
-              Посмотреть примеры <span aria-hidden="true">→</span>
+            <a className={styles.proof} href="#benchmark-title">
+              Отклонение от HYSYS <strong>≤ 0,08 %</strong>
+              <small>по трём показателям в номинальном режиме</small>
             </a>
           </Reveal>
         </div>
@@ -43,7 +45,29 @@ export function Hero() {
           <h2 id="benchmark-title">
             Сравнение с <span>Aspen HYSYS V14</span>
           </h2>
-          <p>Для установки подготовки нефти и газа сравнили три показателя в номинальном режиме.</p>
+          <p>
+            В номинальном режиме установки подготовки нефти и газа отклонение по трём показателям не превышает
+            0,08 %.
+          </p>
+          <div className={styles.switcher} role="group" aria-label="Единицы отклонения">
+            <button type="button" aria-pressed={!absolute} onClick={() => setAbsolute(false)}>
+              В процентах
+            </button>
+            <button type="button" aria-pressed={absolute} onClick={() => setAbsolute(true)}>
+              В единицах величины
+            </button>
+          </div>
+          <details className={styles.method}>
+            <summary>Как сравнивали результаты</summary>
+            <p>
+              Из значения ORPHYS вычли значение HYSYS. Для расчёта процентов разность разделили на значение
+              HYSYS и умножили на 100. На шкале ноль в центре, границы соответствуют ±0,08 %.
+            </p>
+            <p>
+              Сравнение относится к одной рабочей точке установки подготовки нефти и газа. Динамика блока
+              фракционирования показана отдельно.
+            </p>
+          </details>
         </div>
         <table aria-label="Отклонения от Aspen HYSYS для установки подготовки нефти и газа">
           <thead>
@@ -59,19 +83,34 @@ export function Hero() {
               <th scope="row">Мощность насоса, кВт</th>
               <td>259,900</td>
               <td>259,914</td>
-              <td>+0,0054 %</td>
+              <td>
+                {absolute ? '+0,014 кВт' : '+0,0054 %'}
+                <span aria-hidden="true" className={styles.deviation}>
+                  <i style={{ left: '50%', width: '3.375%' }} />
+                </span>
+              </td>
             </tr>
             <tr>
               <th scope="row">Тепловая нагрузка теплообменника, кВт</th>
               <td>1 437,081</td>
               <td>1 435,987</td>
-              <td>−0,0761 %</td>
+              <td>
+                {absolute ? '−1,094 кВт' : '−0,0761 %'}
+                <span aria-hidden="true" className={styles.deviation}>
+                  <i style={{ left: '2.4375%', width: '47.5625%' }} />
+                </span>
+              </td>
             </tr>
             <tr>
               <th scope="row">Давление на выходе УКПГ, МПа</th>
               <td>0,99825</td>
               <td>0,99851</td>
-              <td>+0,0260 %</td>
+              <td>
+                {absolute ? '+0,00026 МПа' : '+0,0260 %'}
+                <span aria-hidden="true" className={styles.deviation}>
+                  <i style={{ left: '50%', width: '16.25%' }} />
+                </span>
+              </td>
             </tr>
           </tbody>
         </table>

@@ -1,3 +1,4 @@
+import { withSeo } from './seo-static.mjs'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,17 +18,32 @@ const staticPages = ['index', 'capabilities', 'contacts', 'download', 'privacy']
 function directImages(html) {
   return html.replace(/\/_next\/image\?url=([^&"]+)(?:&amp;|&)w=\d+(?:&amp;|&)q=\d+/g, (_, encoded) => decodeURIComponent(encoded))
 }
+function withSupport(html) {
+  return html.replace('</body>', '<script defer src="/scripts/static-navigation.js?v=orphys-20261019"></script><script defer src="/scripts/support-widget.js?v=orphys-20261019"></script></body>')
+}
 for (const page of staticPages) {
   const source = path.join(web, '.next', 'server', 'app', `${page}.html`)
   const destination = page === 'index' ? path.join(publicRoot, 'index.html') : path.join(publicRoot, page, 'index.html')
   await mkdir(path.dirname(destination), { recursive: true })
-  await writeFile(destination, directImages(await readFile(source, 'utf8')), 'utf8')
+  let html = withSupport(directImages(await readFile(source, 'utf8')))
+  if (page === 'download') {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/styles/download-platforms-v3.css?v=20261211-3"></head>')
+    html = html.replace('</body>', '<script defer src="/scripts/download-platforms-v2.js?v=20261211-2"></script></body>')
+  }
+  await writeFile(destination, withSeo(html, page === 'index' ? '/' : '/' + page + '/'), 'utf8')
 }
 await cp(path.join(web, '.next', 'static'), path.join(publicRoot, '_next', 'static'), { recursive: true })
+await cp(path.join(web, 'public', 'gas'), path.join(publicRoot, 'gas'), { recursive: true })
 await cp(path.join(web, 'public', 'images'), path.join(publicRoot, 'images'), { recursive: true })
+for (const icon of ['favicon.ico', 'favicon.png']) await cp(path.join(web, 'public', icon), path.join(publicRoot, icon))
+await cp(path.join(web, 'public', 'examples-details.json'), path.join(publicRoot, 'examples-details.json'))
 await cp(path.join(web, 'public', 'fonts'), path.join(publicRoot, 'fonts'), { recursive: true })
+await cp(path.join(web, 'public', 'help'), path.join(publicRoot, 'help'), { recursive: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'public_html'), publicRoot, { recursive: true, force: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'app'), appRoot, { recursive: true })
+const helpPage = path.join(publicRoot, 'help', 'mars-user-guide.html')
+await writeFile(helpPage, withSeo(withSupport(await readFile(helpPage, 'utf8')), '/help/'), 'utf8')
 await cp(path.join(web, 'seed-data', 'content.json'), path.join(appRoot, 'content.json'))
+await cp(path.join(web, 'public', 'examples-details.json'), path.join(appRoot, 'examples-details.json'))
 await cp(path.join(web, 'seed-data', 'mars-setup.exe'), path.join(appRoot, 'mars-setup.exe'))
 console.info(`Shared-hosting package prepared at ${output}`)
