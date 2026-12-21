@@ -14,13 +14,13 @@ await rm(output, { recursive: true, force: true })
 await mkdir(publicRoot, { recursive: true })
 await mkdir(appRoot, { recursive: true })
 
-const staticPages = ['index', 'capabilities', 'contacts', 'download', 'privacy']
+const staticPages = ['index', 'capabilities', 'contacts', 'download', 'privacy', 'verification']
 function directImages(html) {
   return html.replace(/\/_next\/image\?url=([^&"]+)(?:&amp;|&)w=\d+(?:&amp;|&)q=\d+/g, (_, encoded) => decodeURIComponent(encoded))
 }
 function withSupport(html, hydrated = false) {
-  if (hydrated) return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=1222a"><script defer src="/scripts/studio.js?v=1222a"></script><meta data-ox-script="/scripts/support-widget.js?v=orphys-20261019"></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=orphys-20261019"></script></body>')
-  return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=1222a"><script defer src="/scripts/studio.js?v=1222a"></script></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=orphys-20261019"></script><script defer src="/scripts/support-widget.js?v=orphys-20261019"></script></body>')
+  if (hydrated) return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=client3"><script defer src="/scripts/studio.js?v=client3"></script><meta data-ox-script="/scripts/support-widget.js?v=client3"></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=client3"></script></body>')
+  return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=client3"><script defer src="/scripts/studio.js?v=client3"></script></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=client3"></script><script defer src="/scripts/support-widget.js?v=client3"></script></body>')
 }
 for (const page of staticPages) {
   const source = path.join(web, '.next', 'server', 'app', `${page}.html`)
@@ -43,7 +43,7 @@ await cp(path.join(web, 'public', 'help'), path.join(publicRoot, 'help'), { recu
 await cp(path.join(root, 'deploy', 'shared-hosting', 'public_html'), publicRoot, { recursive: true, force: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'app'), appRoot, { recursive: true })
 const supportPage = path.join(publicRoot, 'support', 'index.php')
-await writeFile(supportPage, (await readFile(supportPage, 'utf8')).replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=1222a"><script defer src="/scripts/studio.js?v=1222a"></script></head>'), 'utf8')
+await writeFile(supportPage, (await readFile(supportPage, 'utf8')).replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=client3"><script defer src="/scripts/studio.js?v=client3"></script></head>'), 'utf8')
 const helpPage = path.join(publicRoot, 'help', 'mars-user-guide.html')
 await writeFile(helpPage, withSeo(withSupport(await readFile(helpPage, 'utf8')), '/help/'), 'utf8')
 await cp(path.join(web, 'seed-data', 'content.json'), path.join(appRoot, 'content.json'))

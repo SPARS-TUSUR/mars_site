@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: '/favicon.png?v=orphys-20261019', type: 'image/png', sizes: '120x120' }] },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'https://orphys.ru'),
   title: { default: 'ORPHYS — среда моделирования', template: '%s — ORPHYS' },
-  description: 'Среда многоуровневого моделирования технических систем, алгоритмов управления и HIL-сценариев.',
+  description: 'Среда многоуровневого моделирования технических систем, алгоритмов управления и подготовки операторов.',
 }
 
 export default function FrontendLayout({ children }: { children: ReactNode }) {

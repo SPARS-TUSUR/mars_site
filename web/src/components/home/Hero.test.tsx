@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 
-import { Hero } from './Hero'
+import { Benchmark, Hero } from './Hero'
 
 it('describes engineering simulation and leaves the download action in the header', () => {
-  const { container } = render(<Hero />)
+  const { container } = render(<><Hero /><Benchmark /></>)
   expect(container.querySelector('figure img[src="/images/branding/orphys-mark-v1.svg"]')).toBeInTheDocument()
   expect(container.querySelector('.app-window__dots')).toBeNull()
   expect(screen.getByText('Номинальный режим')).toBeInTheDocument()
@@ -12,15 +12,15 @@ it('describes engineering simulation and leaves the download action in the heade
 
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Испытайте систему до запуска')
   expect(screen.getByText('Инженерное моделирование')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Обсудить проект' })).toHaveAttribute('aria-haspopup', 'dialog')
-  expect(screen.getByText('support@orphys.ru')).toHaveAttribute('href', 'mailto:support@orphys.ru')
+  expect(screen.getByRole('button', { name: 'Запросить демонстрацию' })).toHaveAttribute('aria-haspopup', 'dialog')
+  expect(screen.getByText('support@orphys.ru')).toHaveAttribute('href', 'mailto:support@orphys.ru?subject=Демонстрация%20ORPHYS')
   expect(screen.getByText(/Оставить заявку/)).toHaveAttribute(
     'href',
     'https://orphys.ru/support/?kind=project',
   )
   expect(screen.queryByRole('link', { name: /скачать/i })).toBeNull()
-  expect(screen.getByRole('link', { name: /Отклонение от HYSYS/ })).toHaveAttribute('href', '#benchmark-title')
-  expect(screen.getByRole('link', { name: 'Посмотреть примеры' })).toHaveAttribute('href', '/examples')
+  expect(screen.getByRole('link', { name: /Сверка с Aspen HYSYS/ })).toHaveAttribute('href', '/verification/')
+  expect(screen.getByRole('link', { name: 'Выбрать задачу' })).toHaveAttribute('href', '#tasks')
   expect(screen.getByRole('heading', { name: /Aspen HYSYS V14/ })).toBeInTheDocument()
   expect(screen.getByRole('row', { name: /Мощность насоса/ })).toHaveTextContent('259,900259,914+0,0054 %')
   expect(screen.getByAltText(/интерфейс ORPHYS/i)).toBeInTheDocument()
@@ -34,7 +34,7 @@ it('describes engineering simulation and leaves the download action in the heade
 })
 
 it('selects equipment directly and from the list without changing the HYSYS benchmark', () => {
-  render(<Hero />)
+  render(<><Hero /><Benchmark /></>)
   fireEvent.click(screen.getByRole('button', { name: 'Конденсатор' }))
   expect(screen.getByRole('row', { name: /Тепловая нагрузка, МВт/ })).toHaveTextContent('21,94821,907−0,041')
   const picker = screen.getByRole('combobox', { name: 'Аппарат на схеме' })
@@ -52,7 +52,7 @@ it('selects equipment directly and from the list without changing the HYSYS benc
 })
 
 it('switches the three nominal differences to engineering units', () => {
-  render(<Hero />)
+  render(<><Hero /><Benchmark /></>)
   fireEvent.click(screen.getByRole('button', { name: 'В единицах величины' }))
   for (const value of ['+0,014 кВт', '−1,094 кВт', '+0,00026 МПа'])
     expect(screen.getByText(value)).toBeTruthy()

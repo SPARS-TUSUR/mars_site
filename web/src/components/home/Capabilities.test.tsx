@@ -8,5 +8,5 @@ it.each(['h1', 'h2'] as const)('presents the four capabilities below %s', (headi
   expect(screen.getByRole('heading', { level })).toHaveTextContent('Моделирование и испытания')
   expect(screen.getAllByRole('heading', { level: level + 1 })).toHaveLength(4)
   expect(container.querySelectorAll('#capabilities svg[aria-hidden="true"]')).toHaveLength(4)
-  expect(screen.getByText(/Hardware-in-the-Loop/)).toBeInTheDocument()
+  expect(screen.getByText(/Обмен по Modbus TCP/)).toBeInTheDocument()
 })

@@ -11,7 +11,7 @@ export type HeaderSettings = { navigation?: NavigationItem[] | null }
 const fallbackNavigation: NavigationItem[] = [
   { label: 'Возможности', href: '/capabilities/' },
   { label: 'Примеры', href: '/examples' },
-  { label: 'Проекты', href: '/projects' },
+  { label: 'Решения', href: '/projects' },
   { label: 'Материалы', href: '/materials' },
   { label: 'Справка', href: '/help/' },
   { label: 'Контакты', href: '/contacts/' },
@@ -23,7 +23,7 @@ export function SiteHeader({ settings }: { settings?: HeaderSettings }) {
     document.documentElement.dataset.orphysReady = 'true'
     window.dispatchEvent(new Event('orphys:ready'))
   }, [])
-  const items = [...(settings?.navigation?.length ? settings.navigation : fallbackNavigation)].map((item) => ({ ...item, href: item.href.replace(/^\/(capabilities|contacts|download|privacy|help)(?=$|[?#])/, '/$1/') }))
+  const items = [...(settings?.navigation?.length ? settings.navigation : fallbackNavigation)].map((item) => ({ ...item, label: item.href === '/projects' ? 'Решения' : item.label, href: item.href.replace(/^\/(capabilities|contacts|download|privacy|help)(?=$|[?#])/, '/$1/') }))
   if (!items.some((item) => item.href.replace(/\/$/, '') === '/examples')) {
     const capabilitiesIndex = items.findIndex((item) => item.href.replace(/\/$/, '') === '/capabilities')
     items.splice(capabilitiesIndex + 1, 0, { label: 'Примеры', href: '/examples' })

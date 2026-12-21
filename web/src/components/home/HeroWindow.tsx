@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useRef, useState, type PointerEvent } from 'react'
+import { useRef, useState } from 'react'
 
 import { Fractionation } from './Fractionation'
 import styles from './HeroWindow.module.css'
@@ -16,27 +16,9 @@ export function HeroWindow() {
     viewer.current?.showModal()
   }
 
-  function reflect(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const surface = event.currentTarget
-    const rect = surface.getBoundingClientRect()
-    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
-    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
-    surface.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
-    surface.style.setProperty('--tilt-y', `${(x - 0.5) * 10}deg`)
-    surface.style.setProperty('--shine-x', `${x * 100}%`)
-    surface.style.setProperty('--shine-y', `${y * 100}%`)
-  }
-
-  function reset(event: PointerEvent<HTMLDivElement>) {
-    for (const prop of ['--tilt-x', '--tilt-y', '--shine-x', '--shine-y']) {
-      event.currentTarget.style.removeProperty(prop)
-    }
-  }
-
   return (
     <>
-      <div className={styles.surface} onPointerMove={reflect} onPointerLeave={reset} onPointerCancel={reset}>
+      <div className={styles.surface}>
         <figure className={`app-window ${styles.glass}`}>
           <div className={styles.bar}>
             <Image

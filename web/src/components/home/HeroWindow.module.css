@@ -294,7 +294,7 @@
 }
 @media (min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .surface .glass {
-    transform: rotateX(var(--tilt-x, 2deg)) rotateY(var(--tilt-y, -5deg));
+    transform: none;
   }
   .surface:hover .glass {
     transition-duration: 0.2s;
@@ -606,7 +606,7 @@
 
 @media (min-width: 941px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .surface:hover .glass {
-    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.022);
+    transform: none;
     transition-duration: 0.32s;
   }
 }

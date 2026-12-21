@@ -265,6 +265,7 @@ export function Workflow() {
               <span>Номинал</span>
               <b>На графиках · {instant}</b>
             </div>
+            <p className="ox-event">0 мин · Подача сырья {flow(index)} т/ч. Пунктир показывает номинальный режим.</p>
             {metrics.map(({ key, title, unit, digits, low, high }, i) => {
               const color = colors[i]
               const value = format(run[key][point], digits) + ' ' + unit

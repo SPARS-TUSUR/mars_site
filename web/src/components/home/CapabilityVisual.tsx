@@ -127,7 +127,7 @@ function Controller() {
         letterSpacing="2"
         className={styles.lit}
       >
-        HIL
+        TCP
       </text>
       <path d="M-18 20H-5V14H5V20H18" stroke="currentColor" strokeDasharray="36 8" className={styles.flow} />
     </g>

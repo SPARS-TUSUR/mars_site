@@ -7,7 +7,6 @@ import styles from './HeroWindow.module.css'
 import { HeroWindow } from './HeroWindow'
 
 export function Hero() {
-  const [absolute, setAbsolute] = useState(false)
   return (
     <section className={`hero ${styles.hero}`}>
       <SignalGrid />
@@ -20,17 +19,17 @@ export function Hero() {
               Испытайте систему <em>до запуска</em>
             </h1>
             <p className="hero__lead">
-              Соберите модель установки в ORPHYS и проверьте, как автоматика отреагирует на изменение нагрузки.
+              ORPHYS — платформа для моделирования технологических процессов, проверки автоматики и подготовки операторов.
             </p>
             <div className="hero__actions">
               <ProjectContact />
-              <a className={styles.examples} href="/examples">
-                Посмотреть примеры <span aria-hidden="true">→</span>
+              <a className={styles.examples} href="#tasks">
+                Выбрать задачу <span aria-hidden="true">→</span>
               </a>
             </div>
-            <a className={styles.proof} href="#benchmark-title">
-              Отклонение от HYSYS <strong>≤ 0,08 %</strong>
-              <small>по трём показателям в номинальном режиме</small>
+            <a className={styles.proof} href="/verification/">
+              Сверка с Aspen HYSYS <strong>↗</strong>
+              <small>Восемь показателей одной рабочей точки</small>
             </a>
           </Reveal>
         </div>
@@ -39,6 +38,14 @@ export function Hero() {
           <HeroWindow />
         </Reveal>
       </div>
+    </section>
+  )
+}
+
+export function Benchmark() {
+  const [absolute, setAbsolute] = useState(false)
+  return (
+    <section className="ox-comparison">
       <Reveal className={styles.benchmark}>
         <div>
           <p className="eyebrow">Точность расчёта</p>
@@ -68,6 +75,7 @@ export function Hero() {
               фракционирования показана отдельно.
             </p>
           </details>
+          <a className="ox-more" href="/verification/">Все восемь показателей и методика →</a>
         </div>
         <table aria-label="Отклонения от Aspen HYSYS для установки подготовки нефти и газа">
           <thead>

@@ -14,12 +14,12 @@ export function ProjectContact() {
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        Обсудить проект <span aria-hidden="true">↗</span>
+        Запросить демонстрацию <span aria-hidden="true">↗</span>
       </button>
       <dialog
         ref={dialog}
         className={styles.contact}
-        aria-label="Обсудить проект"
+        aria-label="Запросить демонстрацию"
         onClick={(event) => {
           if (event.currentTarget === event.target) dialog.current?.close()
         }}
@@ -32,12 +32,11 @@ export function ProjectContact() {
             </button>
           </div>
           <div className={styles.channels}>
-            <h2>Обсудить проект</h2>
+            <h2>Запросить демонстрацию</h2>
             <p>
-              Какую систему вы моделируете и что хотите проверить? Для первого разговора достаточно краткого
-              описания.
+              Укажите установку и режим, который хотите увидеть. Чтобы написать или позвонить, регистрация не нужна.
             </p>
-            <a href="mailto:support@orphys.ru">
+            <a href="mailto:support@orphys.ru?subject=Демонстрация%20ORPHYS">
               <span>Написать</span>support@orphys.ru
             </a>
             <a href="tel:+73822413915">

@@ -10,7 +10,7 @@
   const movie = id => home + id + '.mp4'
   const model = id => example + id + '-v1.webp'
   const demos = [
-    ['create','ИИ-помощник','От запроса до схемы','Задайте состав линии подготовки газа. Помощник соберёт пять элементов, а вы проверите давление и расход в ведомости потоков.','01:28'],
+    ['create','ИИ-помощник','От запроса до схемы','Задайте состав линии подготовки газа. В демонстрации помощник собирает пять элементов. Давление и расход проверяем в ведомости потоков.','01:28'],
     ['isl','ИСУЛ','Смена на тренажёре','На фильтре растёт перепад давления. После отключения насоса сравните действия двух операторов и разберите оценку.','02:27'],
     ['sensor','Генератор компонентов','Свой компонент','Выберите домен, задайте порты и уравнение сопротивления. Проверьте модель на двух значениях расхода.','02:39']
   ]
@@ -74,14 +74,14 @@
   function highlights() {
     const section = document.createElement('section')
     section.className = 'ox-high shell'
-    section.innerHTML = heading('Возможности ORPHYS','От идеи до тренировки оператора')+'<div class="ox-trio"></div>'
+    section.innerHTML = heading('Возможности ORPHYS','От запроса до тренировки оператора')+'<div class="ox-trio"></div>'
     demos.forEach(([id,label,title,text,time])=>{
       const card = document.createElement('article')
       card.innerHTML = '<h3>'+label+'</h3><p>'+text+'</p>'
       card.prepend(player(movie(id),asset(id),title,time))
       one('.ox-trio', section).append(card)
     })
-    one('#capabilities').after(section)
+    one('#workflow').after(section)
     one('#interface [role=group] button:last-child')?.click()
   }
   function capabilities() {
@@ -132,7 +132,7 @@
   }
   function projects() {
     const cases=[
-      ['Фракционирование','Проверка режима колонны','Изменение подачи сырья влияет на давление и температуру верха. В динамической модели можно менять нагрузку и следить за переходным процессом.','Сопоставление трёх показателей с Aspen HYSYS в номинальном режиме.','fraction','00:25','/#workflow','Изменить расход'],
+      ['Фракционирование','Проверка режима колонны','Изменение подачи сырья влияет на давление и температуру верха. В динамической модели можно менять нагрузку и следить за переходным процессом.','Для сравнения доступны 17 режимов подачи сырья от −20 до +20 % и графики за два часа модельного времени.','fraction','00:25','/#workflow','Изменить расход'],
       ['Обучение операторов','Остановка насоса','Перепад давления на фильтре растёт. Инструктор задаёт отказ насоса, а оператор выбирает действия на пульте ИСУЛ.','Сравнение двух вариантов действий с разбором начисленных и снятых баллов.','isl','02:27','/materials?kind=articles','Все демонстрации'],
       ['Автоматизация','Охлаждение продукта','Прикрываем входные жалюзи с 90° до 20° и наблюдаем за командой вентилятора.','Температура поднимается примерно до 46,5 °C и возвращается к уставке 40 °C.','air','00:30','/materials/projectile-motion','Изучить контур'],
       ['Подготовка газа','Отбор конденсата','Охлаждаем газ перед сепаратором. В ведомости потоков сравниваем выход жидкой фазы и отвод тепла.','Расход конденсата в ORPHYS составляет 92,85 кмоль/ч, в Aspen HYSYS — 92,63 кмоль/ч.','cold','00:25','/examples#cold','Сравнить расчёты'],
@@ -140,12 +140,17 @@
     ]
     const box=document.createElement('section')
     box.className='ox-cases'
-    one('.content-page__header p:last-child').textContent='Демонстрационные проекты ORPHYS. В каждом примере можно посмотреть расчёт и разобрать результат.'
+    one('.content-page__header p:last-child').textContent='Пять демонстрационных сценариев. Посмотрите, как меняется режим установки, как реагирует регулятор и какие решения принимает оператор.'
     cases.forEach(([label,title,text,result,id,time,href,action],i)=>{
       const article=document.createElement('article')
       const gas=['air','cold'].includes(id)
       article.innerHTML='<div><p class="eyebrow">0'+(i+1)+'  /  '+label+'</p><h2>'+title+'</h2><p>'+text+'</p><p class="ox-result">'+result+'</p><a href="'+href+'">'+action+' →</a></div>'
       article.prepend(player(gas?'/gas/'+id+'.mp4':movie(id),gas?'/gas/'+id+(id==='cold'?'-scheme':'')+'.webp':asset(id),title,time))
+      const discuss=document.createElement('a')
+      discuss.href='mailto:support@orphys.ru?subject='+encodeURIComponent('Демонстрация ORPHYS — '+title)
+      discuss.textContent='Обсудить по почте ↗'
+      discuss.className='ox-discuss'
+      one('.ox-result',article).parentElement.append(discuss)
       box.append(article)
     })
     one('.content-empty')?.remove()
@@ -248,10 +253,18 @@
     box.parentElement.classList.add('ox-contact')
     box.insertAdjacentHTML('afterend','<form class="ox-brief"><h2>Обсудить проект</h2><p>Опишите установку и задачу. После входа можно прикрепить схему или техническое задание и отправить обращение.</p><label>Название проекта<input required maxlength="140" name="title" placeholder="Например, тренажёр оператора"></label><label>Задача<textarea required maxlength="3000" rows="4" name="body" placeholder="Что вы хотите проверить на модели?"></textarea></label><button class="button button--primary">Продолжить в центре обращений →</button><small role="status"></small></form>')
     const form=one('.ox-brief')
+    const email=document.createElement('a')
+    email.className='ox-more'
+    email.href='mailto:support@orphys.ru'
+    email.textContent='Подготовить письмо без входа ↗'
+    email.onclick=()=>{email.href='mailto:support@orphys.ru?subject='+encodeURIComponent(form.elements.title.value||'Демонстрация ORPHYS')+'&body='+encodeURIComponent(form.elements.body.value)}
+    form.addEventListener('input',email.onclick)
+    form.append(email)
     const key='mars-support-draft-project'
     function draft(){try{return JSON.parse(sessionStorage.getItem(key))||{}}catch{return {}}}
     const saved=draft()
     for(const n of ['title','body'])form.elements[n].value=saved[n]||''
+    email.onclick()
     form.onsubmit=e=>{
       e.preventDefault()
       try{
