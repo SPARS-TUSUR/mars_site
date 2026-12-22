@@ -32,7 +32,7 @@
       modal.append(a)
     }
     document.body.append(modal)
-    modal.onclick = e => { if (e.target === modal || e.target.closest('button')) modal.close() }
+    modal.onclick = e => { if (e.target === modal || e.target.closest('header button')) modal.close() }
     modal.onclose = () => { if (video) media.pause(); modal.remove() }
     modal.showModal()
     if (video) media.play().catch(() => {})
@@ -53,6 +53,7 @@
       preview = null
     }
     btn.onpointerenter = e => {
+      if (['create','isl','target','sensor'].some(id=>src.endsWith('/'+id+'.mp4'))) return
       if (e.pointerType !== 'mouse' || reduced.matches || navigator.connection?.saveData) return
       stop()
       const v = preview = document.createElement('video')
@@ -132,23 +133,33 @@
   }
   function projects() {
     const cases=[
-      ['Фракционирование','Проверка режима колонны','Изменение подачи сырья влияет на давление и температуру верха. В динамической модели можно менять нагрузку и следить за переходным процессом.','Для сравнения доступны 17 режимов подачи сырья от −20 до +20 % и графики за два часа модельного времени.','fraction','00:25','/#workflow','Изменить расход'],
-      ['Обучение операторов','Остановка насоса','Перепад давления на фильтре растёт. Инструктор задаёт отказ насоса, а оператор выбирает действия на пульте ИСУЛ.','Сравнение двух вариантов действий с разбором начисленных и снятых баллов.','isl','02:27','/materials?kind=articles','Все демонстрации'],
-      ['Автоматизация','Охлаждение продукта','Прикрываем входные жалюзи с 90° до 20° и наблюдаем за командой вентилятора.','Температура поднимается примерно до 46,5 °C и возвращается к уставке 40 °C.','air','00:30','/materials/projectile-motion','Изучить контур'],
-      ['Подготовка газа','Отбор конденсата','Охлаждаем газ перед сепаратором. В ведомости потоков сравниваем выход жидкой фазы и отвод тепла.','Расход конденсата в ORPHYS составляет 92,85 кмоль/ч, в Aspen HYSYS — 92,63 кмоль/ч.','cold','00:25','/examples#cold','Сравнить расчёты'],
-      ['Виртуальная лаборатория','Затухание в RLC-цепи','Изменяем сопротивление при неизменных индуктивности и ёмкости.','На графике напряжения видно, как меняются колебания при зарядке конденсатора.','damping','00:28','/materials/dc-circuit','Открыть эксперимент']
+      ['Инженерное моделирование','Как колонна отреагирует на рост подачи?','Сравните номинальный режим с увеличением начального расхода на 20 %. На графиках видны первый пик и выход на установившийся режим.','Через два часа модельного времени давление верха составляет 1 601,80 кПа, температура — 46,901 °C.','column-response','00:20','/#workflow','Изменить расход'],
+      ['Обучение операторов','Как оператор действует при остановке насоса?','Перепад давления на фильтре растёт. Инструктор задаёт отказ насоса, а оператор выбирает действия на пульте ИСУЛ.','Сравнение двух вариантов действий с разбором начисленных и снятых баллов.','isl','02:27','/materials?kind=articles','Все демонстрации'],
+      ['Автоматизация','Удержит ли автоматика температуру продукта?','Прикрываем входные жалюзи с 90° до 20° и наблюдаем за командой вентилятора.','Температура поднимается примерно до 46,5 °C и возвращается к уставке 40 °C.','air','00:30','/materials/projectile-motion','Изучить контур'],
+      ['Подготовка газа','Сколько конденсата выделится после охлаждения?','Охлаждаем газ перед сепаратором. В ведомости потоков сравниваем выход жидкой фазы и отвод тепла.','Расход конденсата в ORPHYS составляет 92,85 кмоль/ч, в Aspen HYSYS — 92,63 кмоль/ч.','cold','00:25','/examples#cold','Сравнить расчёты'],
+      ['Образование','Как показать затухание колебаний в RLC-цепи?','Изменяем сопротивление при неизменных индуктивности и ёмкости.','На графике напряжения видно, как меняются колебания при зарядке конденсатора.','damping','00:28','/materials/dc-circuit','Открыть эксперимент']
     ]
     const box=document.createElement('section')
     box.className='ox-cases'
-    one('.content-page__header p:last-child').textContent='Пять демонстрационных сценариев. Посмотрите, как меняется режим установки, как реагирует регулятор и какие решения принимает оператор.'
+    one('.content-page__header p:last-child').textContent='Выберите задачу, чтобы увидеть модель в работе и обсудить проверку на вашей установке.'
+    const topics=document.createElement('nav')
+    topics.className='ox-topics'
+    topics.setAttribute('aria-label','Задачи по направлениям')
+    box.append(topics)
     cases.forEach(([label,title,text,result,id,time,href,action],i)=>{
       const article=document.createElement('article')
+      article.id='case-'+id
+      const jump=document.createElement('a')
+      jump.textContent=label
+      jump.href='#'+article.id
+      topics.append(jump)
       const gas=['air','cold'].includes(id)
       article.innerHTML='<div><p class="eyebrow">0'+(i+1)+'  /  '+label+'</p><h2>'+title+'</h2><p>'+text+'</p><p class="ox-result">'+result+'</p><a href="'+href+'">'+action+' →</a></div>'
       article.prepend(player(gas?'/gas/'+id+'.mp4':movie(id),gas?'/gas/'+id+(id==='cold'?'-scheme':'')+'.webp':asset(id),title,time))
       const discuss=document.createElement('a')
       discuss.href='mailto:support@orphys.ru?subject='+encodeURIComponent('Демонстрация ORPHYS — '+title)
-      discuss.textContent='Обсудить по почте ↗'
+      discuss.textContent='Обсудить задачу ↗'
+      discuss.dataset.topic=label+' · '+title
       discuss.className='ox-discuss'
       one('.ox-result',article).parentElement.append(discuss)
       box.append(article)
@@ -206,7 +217,10 @@
       b.textContent=g+'  '+cards.filter(matches).length
       b.setAttribute('aria-pressed',String(i===0))
       b.onclick=()=>{
-        cards.forEach(c=>c.hidden=!matches(c))
+        cards.forEach(c=>{
+          c.hidden=!matches(c)
+          if(!c.hidden&&!reduced.matches)c.animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})
+        })
         all('button',nav).forEach(item=>item.setAttribute('aria-pressed',String(item===b)))
         grid.classList.toggle('ox-filtered',i!==0)
       }
@@ -222,12 +236,22 @@
       label.textContent=label.textContent.split('·')[0].trim()
       v.replaceWith(player(v.src,v.poster,v.getAttribute('aria-label'),time))
     })
+    if(path==='/examples')all('.ox-library article').forEach(card=>{
+      const img=one('.ox-play img,.content-card__cover img',card)
+      const area=one('.study-copy,.content-card__body',card)
+      if(!img||!area)return
+      const zoom=document.createElement('button')
+      zoom.textContent='Увеличить изображение'
+      zoom.className='ox-zoom'
+      zoom.onclick=()=>show(img.src,one('h2,h3',card)?.textContent||'Модель',false)
+      area.append(zoom)
+    })
     const images={'1.4.57':asset('avo'),'1.4.56':asset('control'),'1.4.55':asset('signals')}
     all('.release-news-cover').forEach(el=>{
       const img=images[one('strong',el)?.textContent]
       if(img)one('img',el).src=img
     })
-    all('.detail-page h1,.content-card h2 a').forEach(t=>t.textContent=t.textContent.replace(/^Orphys /,'ORPHYS '))
+    all('.detail-page h1,.content-card h2 a').forEach(t=>t.textContent=t.textContent.replace(/^Orphys /,'ORPHYS ').replace(' 🍁',''))
     const summary=one('.detail-page__article header h1 + p')
     const first=one('.rich-content p,.page-blocks p')
     if(summary && first && summary.textContent.trim()===first.textContent.trim())first.remove()
@@ -284,8 +308,8 @@
     one('.platform-format',rows[0]).innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M1 4L10 3V11H1ZM12 2.7L23 1V11H12ZM1 13H10V21L1 20ZM12 13H23V23L12 21.3Z"/></svg>'
     one('.platform-format',rows[1]).innerHTML='<svg width="27" height="27" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5V14"/></svg>'
     card.insertAdjacentHTML('afterend','<div class="ox-install"><p>После заполнения анкеты загрузка начнётся автоматически. Для Linux доступна учебная сборка в формате RPM.</p><a href="/materials/mars-release-1-4-59">Что нового в версии 1.4.59 →</a></div>')
-    card.closest('header').insertAdjacentHTML('beforeend','<button class="ox-product" aria-label="Увеличить снимок интерфейса"><img src="'+asset('avo')+'" alt="Модель охлаждения в ORPHYS"></button>')
-    one('.ox-product').onclick=()=>show(asset('avo'),'Модель охлаждения в ORPHYS',false)
+    card.closest('header').insertAdjacentHTML('beforeend','<div class="ox-product"><video controls playsinline preload="none" aria-label="Охлаждение продукта в ORPHYS" poster="/images/home/response-air.webp" src="/images/home/interface-tour.mp4"></video></div>')
+    one('.ox-install').insertAdjacentHTML('beforeend','<details><summary>Совместимость и первый запуск</summary><p>Для Windows выберите установщик x64, для Linux — учебный RPM для x86_64. Уточните совместимость с вашим дистрибутивом и условия лицензирования у <a href="/contacts/">команды ORPHYS</a>.</p><p>После установки выберите <a href="/examples">пример</a>, скачайте схему и откройте её в ORPHYS. <a href="/help/#intro">Руководство пользователя →</a></p></details>')
   }
   function menu(){
     const bar=one('.orphys-content-page .site-header__inner')
@@ -329,6 +353,8 @@
       }
     }
     if(path==='/capabilities' && one('#capabilities'))capabilities()
+    document.documentElement.dataset.studioLoaded='yes'
+    document.dispatchEvent(new Event('orphys:studio'))
   }
   function hydrated(){
     for(const entry of all('meta[data-ox-script]')){

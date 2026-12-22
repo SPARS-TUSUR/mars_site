@@ -19,8 +19,13 @@ function directImages(html) {
   return html.replace(/\/_next\/image\?url=([^&"]+)(?:&amp;|&)w=\d+(?:&amp;|&)q=\d+/g, (_, encoded) => decodeURIComponent(encoded))
 }
 function withSupport(html, hydrated = false) {
-  if (hydrated) return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=client3"><script defer src="/scripts/studio.js?v=client3"></script><meta data-ox-script="/scripts/support-widget.js?v=client3"></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=client3"></script></body>')
-  return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=client3"><script defer src="/scripts/studio.js?v=client3"></script></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=client3"></script><script defer src="/scripts/support-widget.js?v=client3"></script></body>')
+  if (!html.includes('</head>') && html.includes('class="guide-header"')) {
+    html = html.replace(/<html([^>]*)>/, '<html$1><head>').replace('<body>', '</head><body>')
+      .replace('data-theme="light"', 'data-theme="dark"')
+  }
+  html = html.replace('</head>', '<script defer src="/scripts/experience.js?v=6"></script><script defer src="/scripts/screen.js?v=6"></script></head>')
+  if (hydrated) return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=studio6"><link rel="stylesheet" href="/styles/experience.css?v=6"><script defer src="/scripts/studio.js?v=studio6"></script><meta data-ox-script="/scripts/support-widget.js?v=studio6"></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=studio6"></script></body>')
+  return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=studio6"><link rel="stylesheet" href="/styles/experience.css?v=6"><script defer src="/scripts/studio.js?v=studio6"></script></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=studio6"></script><script defer src="/scripts/support-widget.js?v=studio6"></script></body>')
 }
 for (const page of staticPages) {
   const source = path.join(web, '.next', 'server', 'app', `${page}.html`)
@@ -28,7 +33,7 @@ for (const page of staticPages) {
   await mkdir(path.dirname(destination), { recursive: true })
   let html = withSupport(directImages(await readFile(source, 'utf8')), true)
   if (page === 'download') {
-    html = html.replaceAll('?v=client3', '?v=platform4')
+    html = html.replace('support-widget.js?v=studio6', 'support-widget.js?v=platform4')
     html = html.replace('</head>', '<link rel="stylesheet" href="/styles/download-platforms-v3.css?v=platform4"></head>')
     html = html.replace('</head>', '<meta data-ox-script="/scripts/download-platforms-v2.js?v=platform4"></head>')
   }
@@ -44,7 +49,7 @@ await cp(path.join(web, 'public', 'help'), path.join(publicRoot, 'help'), { recu
 await cp(path.join(root, 'deploy', 'shared-hosting', 'public_html'), publicRoot, { recursive: true, force: true })
 await cp(path.join(root, 'deploy', 'shared-hosting', 'app'), appRoot, { recursive: true })
 const supportPage = path.join(publicRoot, 'support', 'index.php')
-await writeFile(supportPage, (await readFile(supportPage, 'utf8')).replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=client3"><script defer src="/scripts/studio.js?v=client3"></script></head>'), 'utf8')
+await writeFile(supportPage, (await readFile(supportPage, 'utf8')).replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=studio6"><script defer src="/scripts/studio.js?v=studio6"></script></head>'), 'utf8')
 const helpPage = path.join(publicRoot, 'help', 'mars-user-guide.html')
 await writeFile(helpPage, withSeo(withSupport(await readFile(helpPage, 'utf8')), '/help/'), 'utf8')
 await cp(path.join(web, 'seed-data', 'content.json'), path.join(appRoot, 'content.json'))

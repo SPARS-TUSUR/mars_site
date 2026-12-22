@@ -10,7 +10,7 @@ it('describes engineering simulation and leaves the download action in the heade
   expect(screen.getByText('Номинальный режим')).toBeInTheDocument()
   expect(screen.queryByText(/Нагрузка 100/)).toBeNull()
 
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Испытайте систему до запуска')
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Проверьте установку до запуска')
   expect(screen.getByText('Инженерное моделирование')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Запросить демонстрацию' })).toHaveAttribute('aria-haspopup', 'dialog')
   expect(screen.getByText('support@orphys.ru')).toHaveAttribute('href', 'mailto:support@orphys.ru?subject=Демонстрация%20ORPHYS')
