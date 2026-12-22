@@ -1,30 +1,57 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Workflow } from './Workflow'
+import s from './Tasks.module.css'
 
 const tasks = [
-  ['Рассчитать режим установки', 'Как изменятся давление и температура верха колонны при росте подачи сырья?', 'В расчёте с начальной подачей на 20 % выше номинала через два часа давление достигает 1 601,80 кПа, температура — 46,901 °C.', 'column-response', 'Открыть расчёт', '#workflow'],
-  ['Проверить автоматику', 'Вернётся ли температура продукта к 40 °C после поворота жалюзи?', 'После поворота жалюзи с 90° до 20° температура поднимается примерно до 46,5 °C. Регулятор возвращает её к 40 °C.', 'air', 'Посмотреть эксперимент', '/materials/projectile-motion'],
-  ['Подготовить оператора', 'Что произойдёт при остановке насоса?', 'В тренажёре ИСУЛ сравните два варианта действий оператора. Посмотрите, за какие решения начисляются и снимаются баллы.', 'isl', 'Перейти к разбору', '/materials?kind=articles'],
+  ['Рассчитать режим установки', 'Как изменятся давление и температура верха колонны при увеличении подачи сырья на 20 %?', 'Передвиньте ползунок расхода и сравните кривые с номинальным режимом.', '', 'Изменить расход', '#column-flow'],
+  ['Проверить автоматику', 'Вернётся ли температура продукта к 40 °C после поворота жалюзи?', 'При повороте с 90° до 20° температура достигает примерно 46,5 °C. На графике видно, как регулятор возвращает её к уставке.', 'air', 'Посмотреть эксперимент', '/materials/projectile-motion'],
+  ['Подготовить оператора', 'Как действовать при остановке насоса?', 'В тренажёре ИСУЛ можно сравнить два варианта действий оператора и разобрать, за какие решения начисляются и снимаются баллы.', 'isl', 'Перейти к разбору', '/materials?kind=articles'],
   ['Провести лабораторную работу', 'Как сопротивление влияет на колебания напряжения?', 'Сравните заряд конденсатора в двух режимах RLC-цепи при одинаковых ёмкости и индуктивности.', 'damping', 'Открыть модель', '/materials/dc-circuit'],
 ]
+
 export function Tasks() {
   const [index, select] = useState(0)
-  const [,question,body,id,action,url] = tasks[index]
-  const file = id === 'air' ? '/gas/air' : '/images/home/' + id
-  return <section className="shell ox-tasks" id="tasks">
-    <p className="eyebrow">Задачи</p>
-    <h2 className="ox-title">Что проверить на модели</h2>
-    <div className="ox-split">
-      <div role="group" aria-label="Выберите задачу">
-        {tasks.map(([name],i)=><button key={name} aria-pressed={i===index} aria-controls="task-panel" onClick={()=>select(i)}><span>0{i+1}</span>{name}</button>)}
-      </div>
-      <article id="task-panel">
-        <div key={file} className="ox-screen">
-          <video src={file+'.mp4'} poster={id==='column-response' ? file+'.webp' : '/images/home/response-'+(id==='damping'?'rlc':id)+'.webp'} controls playsInline preload="none" aria-label={question}/>
+  const [, question, , id] = tasks[index]
+  useEffect(() => {
+    const restore = () => {
+      if (location.hash === '#workflow') select(0)
+    }
+    window.addEventListener('hashchange', restore)
+    return () => window.removeEventListener('hashchange', restore)
+  }, [])
+
+  return <section id="workflow" className={s.section}>
+    <div className={`shell ${s.wrap}`} id="tasks">
+      <p className="eyebrow">Задачи</p>
+      <h2 className="ox-title">Что проверить на модели</h2>
+      <div className={s.layout}>
+        <div className={s.menu} role="group" aria-label="Выберите задачу">
+          {tasks.map(([name, title, body, , action, url], i) => (
+            <div key={name} className={s.item}>
+              <button type="button" aria-expanded={index === i} aria-controls={`task-info-${i} task-panel`}
+                onClick={() => select(i)}>
+                <span aria-hidden="true">0{i+1}</span>{name}
+              </button>
+              <div id={`task-info-${i}`} hidden={index !== i} className={s.info}>
+                <p>{title}</p>
+                <p>{body}</p>
+                <a className="ox-more" href={url}>{action} →</a>
+              </div>
+            </div>
+          ))}
         </div>
-        <div aria-live="polite"><h3>{question}</h3><p>{body}</p><a className="ox-more" href={url}>{action} →</a></div>
-      </article>
+        <div id="task-panel" className={s.visual} aria-label={question} role="region">
+          {index === 0 ? <Workflow initialIndex={16} /> : (
+            <div key={id} className="ox-screen">
+              <video src={id === 'air' ? '/gas/air.mp4' : '/images/home/'+id+'.mp4'}
+                poster={'/images/home/response-'+(id==='damping'?'rlc':id)+'.webp'}
+                controls playsInline preload="none" aria-label={question}/>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   </section>
 }

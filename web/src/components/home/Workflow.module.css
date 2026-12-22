@@ -1,6 +1,5 @@
 .lab {
-  background: linear-gradient(180deg, #091823, #07141e);
-  border-block: 1px solid var(--line);
+  min-width: 0;
 }
 .intro,
 .note {
@@ -485,4 +484,34 @@
 @media (max-width:520px) {
   .legend b { flex-basis:100%; }
   .controls label small { display:block; }
+}
+
+.lab .panel { --gap: clamp(14px, 1.45vw, 26px); }
+.lab .tabs { gap: 6px clamp(14px, 1.6vw, 30px); margin-bottom: 14px; }
+.lab .note { max-width: none; }
+@media (min-width: 851px) and (max-width: 1170px) {
+  .lab .row { flex-wrap: wrap; }
+  .lab .legend b { flex-basis: 100%; }
+  .lab .controls label small { display: block; }
+}
+
+.lab .controls input { scroll-margin-block: 32vh; }
+.lab .unit { margin: 0 0 6px; }
+.lab .legend { margin-bottom: 12px; gap: 6px 12px; }
+.lab .legend b { font-size: .86rem; }
+.lab .chart + .chart { margin-top: 14px; }
+.lab .graph { min-height: clamp(52px, 4vw, 72px); margin-top: 6px; }
+.lab .charts { padding-block: 16px; }
+.lab .controls { padding-block: 12px 16px; }
+.lab .note { line-height: 1.45; }
+@media (min-width: 851px) {
+  .lab .model,.lab .charts { min-width: 0; }
+  .lab .tabs button { font-size: clamp(13px,1.08vw,17px); }
+  .lab .row { font-size: clamp(14px,1.06vw,17px); }
+}
+
+.setting output small { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1200px), (max-width: 370px) {
+  .lab .setting output { font-size: 1.4rem; text-align: center; }
+  .lab .offset { display: block; margin: 0; }
 }
