@@ -81,7 +81,7 @@ export function Workflow({ initialIndex = 13 }: { initialIndex?: number }) {
   const [index, setIndex] = useState(initialIndex)
   const [time, setTime] = useState(duration)
   const [playing, play] = useState(false)
-  const [zoom, setZoom] = useState(true)
+  const [zoom, setZoom] = useState(false)
   const start = useRef(0)
   const run = runs[index]
   const point = nearest(time, run.time)
@@ -138,7 +138,13 @@ export function Workflow({ initialIndex = 13 }: { initialIndex?: number }) {
   const ty = Math.max(600 * (1 - factor), Math.min(0, 300 - (y + h / 2) * factor))
   const instant = format(run.time[point], 1) + ' мин'
   return (
-    <div className={s.lab}>
+    <section id="workflow" className={`shell ${s.lab}`}>
+      <p className="eyebrow">Интерактивная модель</p>
+      <h2 className="ox-title">Как меняется работа установки</h2>
+      <p className={s.intro}>
+        Измените начальный расход сырья в пределах ±20 % и выберите аппарат на схеме.
+        Сравните его показатели с номинальным режимом за два часа модельного времени.
+      </p>
       <div className={s.tabs} role="group" aria-label="Аппараты блока фракционирования">
         {units.map(({ name }, i) => (
           <button type="button" key={name} aria-pressed={i === unit} onClick={() => choose(i)}>
@@ -374,6 +380,6 @@ export function Workflow({ initialIndex = 13 }: { initialIndex?: number }) {
         линии подачи в демонстрационной модели увеличено в 10 раз относительно исходной схемы.
         Воспроизведение занимает 15 секунд.
       </p>
-    </div>
+    </section>
   )
 }

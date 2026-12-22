@@ -1,3 +1,4 @@
+import { Workflow } from '@/components/home/Workflow'
 import { Tasks, Implementation } from '@/components/home/Tasks'
 import styles from '@/components/home/HeroWindow.module.css'
 import { Hero, Benchmark } from '@/components/home/Hero'
@@ -10,6 +11,7 @@ export default function HomePage() {
     <main className={`page ${styles.home}`}>
       <Hero />
       <Tasks />
+      <Workflow initialIndex={16} />
       <ProductGallery />
       <Benchmark />
       <UseCases />

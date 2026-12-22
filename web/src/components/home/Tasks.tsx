@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Workflow } from './Workflow'
+import { useState } from 'react'
 import s from './Tasks.module.css'
 
 const tasks = [
-  ['Рассчитать режим установки', 'Как изменятся давление и температура верха колонны при увеличении подачи сырья на 20 %?', 'Передвиньте ползунок расхода и сравните кривые с номинальным режимом.', '', 'Изменить расход', '#column-flow'],
+  ['Рассчитать режим установки', 'Как изменятся давление и температура верха колонны при увеличении подачи сырья на 20 %?', 'На графиках видно, как после скачка подачи меняются давление и температура в течение двух часов.', 'column-response', 'Изменить расход', '#workflow'],
   ['Проверить автоматику', 'Вернётся ли температура продукта к 40 °C после поворота жалюзи?', 'При повороте с 90° до 20° температура достигает примерно 46,5 °C. На графике видно, как регулятор возвращает её к уставке.', 'air', 'Посмотреть эксперимент', '/materials/projectile-motion'],
   ['Подготовить оператора', 'Как действовать при остановке насоса?', 'В тренажёре ИСУЛ можно сравнить два варианта действий оператора и разобрать, за какие решения начисляются и снимаются баллы.', 'isl', 'Перейти к разбору', '/materials?kind=articles'],
   ['Провести лабораторную работу', 'Как сопротивление влияет на колебания напряжения?', 'Сравните заряд конденсатора в двух режимах RLC-цепи при одинаковых ёмкости и индуктивности.', 'damping', 'Открыть модель', '/materials/dc-circuit'],
@@ -14,15 +13,7 @@ const tasks = [
 export function Tasks() {
   const [index, select] = useState(0)
   const [, question, , id] = tasks[index]
-  useEffect(() => {
-    const restore = () => {
-      if (location.hash === '#workflow') select(0)
-    }
-    window.addEventListener('hashchange', restore)
-    return () => window.removeEventListener('hashchange', restore)
-  }, [])
-
-  return <section id="workflow" className={s.section}>
+  return <section className={s.section}>
     <div className={`shell ${s.wrap}`} id="tasks">
       <p className="eyebrow">Задачи</p>
       <h2 className="ox-title">Что проверить на модели</h2>
@@ -43,13 +34,14 @@ export function Tasks() {
           ))}
         </div>
         <div id="task-panel" className={s.visual} aria-label={question} role="region">
-          {index === 0 ? <Workflow initialIndex={16} /> : (
-            <div key={id} className="ox-screen">
-              <video src={id === 'air' ? '/gas/air.mp4' : '/images/home/'+id+'.mp4'}
-                poster={'/images/home/response-'+(id==='damping'?'rlc':id)+'.webp'}
-                controls playsInline preload="none" aria-label={question}/>
-            </div>
-          )}
+          <div key={id} className="ox-screen">
+            <video
+              src={id === 'air' ? '/gas/air.mp4' : '/images/home/' + id + '.mp4' + (index === 0 ? '?v=2' : '')}
+              poster={index === 0 ? '/images/home/column-response.webp?v=2' :
+                '/images/home/response-' + (id === 'damping' ? 'rlc' : id) + '.webp'}
+              controls playsInline preload="none" aria-label={question}
+            />
+          </div>
         </div>
       </div>
     </div>
