@@ -11,6 +11,27 @@ if ($action === 'access') {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_response(['error' => 'Метод не поддерживается'], 405);
     $data = json_decode((string) file_get_contents('php://input'), true);
     if (!is_array($data) || !empty($data['website'])) json_response(['error' => 'Некорректный запрос'], 400);
+    // Keep the selection even when the profile supplies the personal fields.
+    $platform = $data['platform'] ?? 'windows';
+    if (!in_array($platform, ['windows', 'linux'], true)) json_response(['error' => 'Выберите платформу'], 422);
+    if (is_file(dirname(__DIR__, 3) . '/mars_app/support.php')) {
+        require_once dirname(__DIR__, 3) . '/mars_app/support.php';
+        support_session();
+        if (!empty($_SESSION['support_user']) && (int) ($_SESSION['support_last_seen'] ?? 0) >= time() - 604800) {
+            $user = support_user();
+            $names = preg_split('/\s+/u', trim((string) $user['name']), 3);
+            $data = [
+                'lastName' => $names[0] ?: 'Пользователь',
+                'firstName' => $names[1] ?? 'ORPHYS',
+                'middleName' => $names[2] ?? '',
+                'organizationType' => trim((string) $user['organization']) !== '' ? 'company' : 'individual',
+                'organizationName' => $user['organization'],
+                'email' => $user['email'],
+                'consent' => true,
+            ];
+        }
+        session_write_close();
+    }
     foreach (['lastName', 'firstName', 'organizationType', 'email'] as $field) if (trim((string) ($data[$field] ?? '')) === '') json_response(['error' => 'Заполните обязательные поля'], 422);
     $type = (string) $data['organizationType'];
     if (!in_array($type, ['company', 'education', 'individual'], true)) json_response(['error' => 'Выберите тип организации'], 422);
@@ -24,11 +45,14 @@ if ($action === 'access') {
     if ((int) $rate->fetchColumn() >= 10) json_response(['error' => 'Слишком много запросов. Попробуйте позднее.'], 429);
     $release = db()->query('SELECT * FROM releases WHERE active=1 ORDER BY release_date DESC LIMIT 1')->fetch();
     if (!$release) json_response(['error' => 'Дистрибутив временно недоступен'], 503);
+    if ($platform === 'linux' && $release['version'] !== '1.4.59') {
+        json_response(['error' => 'Для этой версии сборка Linux пока недоступна'], 503);
+    }
     $clean = fn(string $key, int $max): string => mb_substr(trim((string) ($data[$key] ?? '')), 0, $max);
     $statement = db()->prepare('INSERT INTO download_requests(last_name,first_name,middle_name,organization_type,organization_name,position,email,phone,comment,consent_at,release_id,ip_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)');
     $now = gmdate('c');
     $statement->execute([$clean('lastName',100),$clean('firstName',100),$clean('middleName',100),$type,$clean('organizationName',180),$clean('position',140),$email,$clean('phone',40),$clean('comment',1200),$now,$release['id'],$ipHash,$now]);
-    $payload = base64url_encode(json_encode(['requestId' => (int) db()->lastInsertId(), 'releaseId' => (int) $release['id'], 'expiresAt' => (time() + 600) * 1000], JSON_UNESCAPED_SLASHES));
+    $payload = base64url_encode(json_encode(['platform' => $platform, 'requestId' => (int) db()->lastInsertId(), 'releaseId' => (int) $release['id'], 'expiresAt' => (time() + 600) * 1000], JSON_UNESCAPED_SLASHES));
     $signature = base64url_encode(hash_hmac('sha256', $payload, (string) app_config('download_secret'), true));
     json_response(['downloadUrl' => '/api/download/' . $payload . '.' . $signature]);
 }
@@ -45,6 +69,13 @@ if ($action === 'download') {
     $release = $statement->fetch();
     if (!$release) json_response(['error' => 'Файл недоступен'], 404);
     if ($release['downloaded_at']) json_response(['error' => 'Ссылка уже использована'], 410);
+    // Older links were issued for Windows before the platform field existed.
+    $platform = $grant['platform'] ?? 'windows';
+    if ($platform === 'linux' || $release['filename'] === 'github-orphys-1.4.59.exe') {
+        if ($release['version'] !== '1.4.59') json_response(['error' => 'Сборка недоступна'], 404);
+        require_once dirname(__DIR__, 3) . '/mars_app/platform-release.php';
+        stream_platform_release(db(), (int) $grant['requestId'], $platform, $release);
+    }
     $file = storage_path('releases/' . basename($release['filename']));
     if (!is_file($file)) json_response(['error' => 'Файл не найден'], 404);
     db()->prepare('UPDATE download_requests SET downloaded_at=? WHERE id=? AND downloaded_at IS NULL')->execute([gmdate('c'), (int) $grant['requestId']]);

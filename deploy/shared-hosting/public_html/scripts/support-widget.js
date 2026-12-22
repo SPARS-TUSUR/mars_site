@@ -54,6 +54,7 @@
     const logout=drawer.querySelector('.mars-drawer-logout');if(logout)logout.onclick=async()=>{logout.disabled=true;try{const response=await fetch('/support-api.php?action=logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':accountCsrf},body:'{}'});if(!response.ok)throw new Error();closeDrawer();loaded=false;iframe.src='about:blank';panel.hidden=true;button.setAttribute('aria-expanded','false');await refreshAccount();}catch{logout.textContent='Не удалось выйти. Повторить';logout.disabled=false;}};
     drawer.querySelector('[aria-label="Закрыть меню аккаунта"]').focus();
   }
+  window.addEventListener('orphys:platform',()=>document.getElementById('mars-account-download')?.updatePlatform?.());
   function refreshDownload() {
     if(location.pathname.replace(/\/$/,'')!=='/download')return;
     const form=document.querySelector('form.download-form');if(!form)return;
@@ -64,9 +65,33 @@
     if(!accountUser){delete box.dataset.user;box.replaceChildren();return;}
     if(box.dataset.user===String(accountUser.id))return;
     box.dataset.user=String(accountUser.id);
-    box.innerHTML='<p>Вы вошли в аккаунт. Дистрибутив доступен без повторного заполнения анкеты.</p><button type="button" class="button button--primary">Получить дистрибутив →</button><p role="alert" hidden></p>';
-    const button=box.querySelector('button'),message=box.querySelector('[role="alert"]');
-    button.onclick=async()=>{button.disabled=true;message.hidden=true;try{const response=await fetch('/api/download-access',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});const data=await response.json();if(!response.ok||!data.downloadUrl)throw Error(data.error||'Не удалось подготовить файл');const link=document.createElement('a');link.className='button button--primary';link.href=data.downloadUrl;link.textContent='Скачать файл ↓';button.replaceWith(link);}catch(e){message.textContent=e.message;message.hidden=false;button.disabled=false;}};
+    box.innerHTML='<p>Вы вошли в аккаунт. Повторно заполнять анкету не нужно.</p><button type="button" class="button button--primary"></button><p role="alert" hidden></p><a download hidden></a>';
+    const button=box.querySelector('button'),message=box.querySelector('[role="alert"]'),link=box.querySelector('a');
+    const platform=()=>document.querySelector('[data-orphys-platforms]')?.dataset.platform || 'windows';
+    const label=()=>platform()==='linux'?'Linux · RPM':'Windows · EXE';
+    box.updatePlatform=()=>{
+      button.textContent='Скачать для '+label();
+      message.hidden=true;
+      link.hidden=true;
+      link.removeAttribute('href');
+    };
+    box.updatePlatform();
+    button.onclick=async()=>{
+      const choices=document.querySelectorAll('.platform-action');
+      choices.forEach(el=>{el.disabled=true;});
+      button.disabled=true;
+      box.updatePlatform();
+      try{
+        const response=await fetch('/api/download-access',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform:platform()})});
+        const data=await response.json();
+        if(!response.ok||!data.downloadUrl)throw Error(data.error||'Не удалось подготовить файл');
+        link.href=data.downloadUrl;
+        link.textContent='Если загрузка не началась, скачайте файл вручную ↓';
+        link.hidden=false;
+        link.click();
+      }catch(e){message.textContent=e.message;message.hidden=false;}
+      finally{button.disabled=false;choices.forEach(el=>{el.disabled=false;});}
+    };
   }
   async function refreshAccount() {
     const link=document.getElementById('mars-account-entry'),bell=document.getElementById('mars-account-bell');if(!link)return;

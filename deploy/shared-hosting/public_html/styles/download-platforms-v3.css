@@ -113,3 +113,15 @@ body:has(.platform-layout) #mars-account-entry .mars-account-mobile { display: n
     text-align: center;
   }
 }
+
+.platform-selected { margin: 0 0 20px; font-size: clamp(20px,2vw,28px); letter-spacing: -.025em; }
+.platform-layout .platform-row:has([aria-pressed=true]) { border-color: var(--platform-accent); }
+.platform-action { min-width: 7rem; }
+.platform-action:disabled { cursor: progress; opacity: .65; }
+.platform-layout .download-form a[download] { color: var(--platform-accent); text-decoration: underline; text-underline-offset: .2em; }
+#mars-account-download a[download]:not([hidden]) { display: block; margin-top: 16px; }
+@media(max-width: 400px) {
+  .platform-layout:has(.ox-product) .platform-row { gap: 8px; padding: 14px 10px; grid-template-columns: minmax(0,1fr) max-content; }
+  .platform-layout:has(.ox-product) .platform-format { display: none; }
+  .platform-layout .platform-action { grid-column: 2; min-width: 6rem; padding-inline: 8px; }
+}

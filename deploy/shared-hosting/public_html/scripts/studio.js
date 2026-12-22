@@ -283,7 +283,7 @@
     one('p',rows[1]).textContent='x86_64 · 1.4.59-7.edu · 825 МБ · 11.12.2026'
     one('.platform-format',rows[0]).innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M1 4L10 3V11H1ZM12 2.7L23 1V11H12ZM1 13H10V21L1 20ZM12 13H23V23L12 21.3Z"/></svg>'
     one('.platform-format',rows[1]).innerHTML='<svg width="27" height="27" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22M7 4.5L17 9.5V14"/></svg>'
-    card.insertAdjacentHTML('afterend','<div class="ox-install"><p>Для Windows заполните анкету, чтобы получить ссылку на установщик. Учебная сборка для Linux доступна напрямую в формате RPM.</p><a href="/materials/mars-release-1-4-59">Что нового в версии 1.4.59 →</a></div>')
+    card.insertAdjacentHTML('afterend','<div class="ox-install"><p>После заполнения анкеты загрузка начнётся автоматически. Для Linux доступна учебная сборка в формате RPM.</p><a href="/materials/mars-release-1-4-59">Что нового в версии 1.4.59 →</a></div>')
     card.closest('header').insertAdjacentHTML('beforeend','<button class="ox-product" aria-label="Увеличить снимок интерфейса"><img src="'+asset('avo')+'" alt="Модель охлаждения в ORPHYS"></button>')
     one('.ox-product').onclick=()=>show(asset('avo'),'Модель охлаждения в ORPHYS',false)
   }

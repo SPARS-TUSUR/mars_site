@@ -28,8 +28,9 @@ for (const page of staticPages) {
   await mkdir(path.dirname(destination), { recursive: true })
   let html = withSupport(directImages(await readFile(source, 'utf8')), true)
   if (page === 'download') {
-    html = html.replace('</head>', '<link rel="stylesheet" href="/styles/download-platforms-v3.css?v=20261211-3"></head>')
-    html = html.replace('</head>', '<meta data-ox-script="/scripts/download-platforms-v2.js?v=20261211-2"></head>')
+    html = html.replaceAll('?v=client3', '?v=platform4')
+    html = html.replace('</head>', '<link rel="stylesheet" href="/styles/download-platforms-v3.css?v=platform4"></head>')
+    html = html.replace('</head>', '<meta data-ox-script="/scripts/download-platforms-v2.js?v=platform4"></head>')
   }
   await writeFile(destination, withSeo(html, page === 'index' ? '/' : '/' + page + '/'), 'utf8')
 }
