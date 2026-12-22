@@ -154,4 +154,4 @@ if ($studies): ?>
 <?php if($metrica!==''):?><script>
 (()=>{const id=<?=json_encode((int)$metrica)?>,key='mars.analytics-consent.v1',params=new URLSearchParams(location.search),consent=localStorage.getItem(key),statusCheck=params.get('_ym_status-check');function load(){if(window.ym)return;window.ym=function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=Date.now();const s=document.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(s);ym(id,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true})}if(consent==='accepted'||params.get('_ym_debug')==='1'||params.get('_ym_debug')==='2'||/^\d+$/.test(statusCheck||''))load();window.addEventListener('mars:consent-change',load)})();
 </script><?php endif?>
-<script defer src="/scripts/support-widget.js?v=studio6"></script><script defer src="/scripts/static-navigation.js?v=studio6"></script></body></html>
+<script defer src="/scripts/support-widget.js?v=login7"></script><script defer src="/scripts/static-navigation.js?v=studio6"></script></body></html>

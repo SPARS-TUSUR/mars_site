@@ -24,8 +24,8 @@ function withSupport(html, hydrated = false) {
       .replace('data-theme="light"', 'data-theme="dark"')
   }
   html = html.replace('</head>', '<script defer src="/scripts/experience.js?v=6"></script><script defer src="/scripts/screen.js?v=6"></script></head>')
-  if (hydrated) return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=studio6"><link rel="stylesheet" href="/styles/experience.css?v=6"><script defer src="/scripts/studio.js?v=studio6"></script><meta data-ox-script="/scripts/support-widget.js?v=studio6"></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=studio6"></script></body>')
-  return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=studio6"><link rel="stylesheet" href="/styles/experience.css?v=6"><script defer src="/scripts/studio.js?v=studio6"></script></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=studio6"></script><script defer src="/scripts/support-widget.js?v=studio6"></script></body>')
+  if (hydrated) return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=studio6"><link rel="stylesheet" href="/styles/experience.css?v=6"><script defer src="/scripts/studio.js?v=studio6"></script><meta data-ox-script="/scripts/support-widget.js?v=login7"></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=studio6"></script></body>')
+  return html.replace('</head>', '<link rel="stylesheet" href="/styles/studio.css?v=studio6"><link rel="stylesheet" href="/styles/experience.css?v=6"><script defer src="/scripts/studio.js?v=studio6"></script></head>').replace('</body>', '<script defer src="/scripts/static-navigation.js?v=studio6"></script><script defer src="/scripts/support-widget.js?v=login7"></script></body>')
 }
 for (const page of staticPages) {
   const source = path.join(web, '.next', 'server', 'app', `${page}.html`)
@@ -33,7 +33,6 @@ for (const page of staticPages) {
   await mkdir(path.dirname(destination), { recursive: true })
   let html = withSupport(directImages(await readFile(source, 'utf8')), true)
   if (page === 'download') {
-    html = html.replace('support-widget.js?v=studio6', 'support-widget.js?v=platform4')
     html = html.replace('</head>', '<link rel="stylesheet" href="/styles/download-platforms-v3.css?v=platform4"></head>')
     html = html.replace('</head>', '<meta data-ox-script="/scripts/download-platforms-v2.js?v=platform4"></head>')
   }

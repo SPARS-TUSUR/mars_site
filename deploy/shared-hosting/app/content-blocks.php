@@ -83,7 +83,9 @@ function block_inline_text(string $text): string {
     $text = preg_replace_callback('/\[([^\]\n]+)\]\(([^\s)]+)\)/u', static function(array $m): string {
         $url = html_entity_decode($m[2], ENT_QUOTES, 'UTF-8');
         if (!preg_match('#^(https?://|/(?!/))#i', $url)) return $m[1];
-        return '<a href="' . h($url) . '" rel="noopener noreferrer">' . $m[1] . '</a>';
+        $download = preg_match('~^/(?:examples/models/[\w.-]+|gas/[\w.-]+\.mars-lab)\.json(?:[?#].*)?$~iD', $url)
+            ? ' download' : '';
+        return '<a href="' . h($url) . '"' . $download . ' rel="noopener noreferrer">' . $m[1] . '</a>';
     }, $text) ?? $text;
     $text = preg_replace('/\*\*([^*\n]+)\*\*/u', '<strong>$1</strong>', $text) ?? $text;
     $text = preg_replace('/(?<!\*)\*([^*\n]+)\*(?!\*)/u', '<em>$1</em>', $text) ?? $text;
