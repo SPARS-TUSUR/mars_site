@@ -1,4 +1,14 @@
 (() => {
+  // A cached page can pair this script with the previous Windows-only form.
+  if (document.querySelector('meta[data-ox-script*="download-platforms-v2.js?v=20261211-2"], script[src*="download-platforms-v2.js?v=20261211-2"]')) {
+    const url = new URL(location.href);
+    if (url.pathname.match(/^\/download(?:\/index\.html|\/)?$/) && url.searchParams.get('form') !== 'unified') {
+      url.pathname = '/download/';
+      url.searchParams.set('form', 'unified');
+      location.replace(url.href);
+    }
+    return;
+  }
   function installPlatformLinks() {
     const header = document.querySelector('.download-page__layout > header');
     const card = header?.querySelector('.download-page__release');
